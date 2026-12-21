@@ -6,7 +6,8 @@ import { BenefitList } from "@/components/BenefitList";
 import { ReportIssue } from "@/components/ReportIssue";
 import { useState } from "react";
 import { PageHead, seo } from "@/components/Shell";
-import { countries, coverBySlug, covers, evaluateCover, flag, insurers, sources, STATUS } from "@/lib/atlas";
+import { countries, coverBySlug, covers, evaluateCover, flag, guideDocs, insurers, sources, STATUS } from "@/lib/atlas";
+import { guidesForCover, otherInsurers } from "@/lib/related";
 import { OfferSlot } from "@/components/OfferSlot";
 import { AmazonPicks } from "@/components/AmazonPicks";
 import { drivingPicks } from "@/lib/amazon-picks";
@@ -55,7 +56,9 @@ function CoverPage() {
           <div className="mt-4"><EvidenceDetails sourceIds={srcIds} /></div>
           <p className="mt-4 text-xs text-muted-foreground">{results[0].disclosure}</p>
         </div>
-        {related.length > 0 && <div className="flex flex-wrap gap-2">{related.map((x) => <Link key={x.slug} to="/cover/$slug" params={{ slug: x.slug }} className="rounded-full border px-4 py-2 text-sm hover:border-primary">{flag(x.dest)} {insName} in {countries[x.dest].name}</Link>)}</div>}
+        {related.length > 0 && <div><h2 className="text-xl">{insName} in other countries</h2><div className="mt-3 flex flex-wrap gap-2">{related.map((x) => <Link key={x.slug} to="/cover/$slug" params={{ slug: x.slug }} className="rounded-full border px-4 py-2 text-sm hover:border-primary">{flag(x.dest)} {insName} in {countries[x.dest].name}</Link>)}</div></div>}
+        <div><h2 className="text-xl">Compare other insurers</h2><div className="mt-3 flex flex-wrap gap-2">{otherInsurers(c).map((x) => <Link key={x.slug} to="/cover/$slug" params={{ slug: x.slug }} className="rounded-full border px-4 py-2 text-sm hover:border-primary">{flag(x.dest)} {insurers.find((i) => i.id === x.insurer && i.market === x.market)?.name} in {countries[x.dest].name}</Link>)}</div></div>
+        {guidesForCover(c).length > 0 && <div><h2 className="text-xl">Read the guide</h2><ul className="mt-3 space-y-2">{guidesForCover(c).map((s) => <li key={s}><Link to="/guides/$slug" params={{ slug: s }} className="text-primary underline-offset-4 hover:underline">{guideDocs[s]!.title}</Link></li>)}</ul></div>}
       </div>
       <OfferSlot id="breakdown-cover" context={destName} />
       <AmazonPicks title={`Driving kit for ${destName}`} intro="Car equipment rules differ by country. Check the official list for your route before you go." picks={drivingPicks(c.market, c.dest)} />

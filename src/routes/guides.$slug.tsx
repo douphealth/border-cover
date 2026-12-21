@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { DocBody, PageHead, seo } from "@/components/Shell";
-import { guideDocs } from "@/lib/atlas";
+import { countries, flag, guideDocs, insurers } from "@/lib/atlas";
+import { coversForGuide, relatedGuides } from "@/lib/related";
 
 // Search-facing titles phrased the way people ask (from Search Console queries); the on-page heading stays as written.
 const SEARCH_TITLES: Record<string, string> = {
@@ -20,8 +21,12 @@ export const Route = createFileRoute("/guides/$slug")({
   head: ({ loaderData, params }) => ({ meta: loaderData ? seo(`${SEARCH_TITLES[params.slug] ?? loaderData.g.title.replace(/\.$/, "")} | BorderCover Atlas`, loaderData.g.description || loaderData.g.blocks[0]?.x || "") : [{ title: "Guide unavailable" }, { name: "robots", content: "noindex" }] }),
   component: () => {
     const { g } = Route.useLoaderData();
+    const { slug } = Route.useParams();
+    const covers = coversForGuide(slug);
     return (<><PageHead kicker="Guide" title={g.title} /><DocBody blocks={g.blocks} />
-      <div className="mx-auto mt-10 max-w-3xl px-5"><Link to="/" className="inline-flex rounded-full bg-brass px-6 py-3 font-semibold text-primary-foreground">Check your own trip →</Link></div></>);
+      <div className="mx-auto mt-10 max-w-3xl px-5"><Link to="/" className="inline-flex rounded-full bg-brass px-6 py-3 font-semibold text-primary-foreground">Check your own trip →</Link>
+        {covers.length > 0 && <section className="mt-12"><h2 className="text-2xl">Check your insurer</h2><div className="mt-4 flex flex-wrap gap-2">{covers.map((c) => <Link key={c.slug} to="/cover/$slug" params={{ slug: c.slug }} className="rounded-full border px-4 py-2 text-sm hover:border-primary">{flag(c.dest)} {insurers.find((i) => i.id === c.insurer && i.market === c.market)?.name} in {countries[c.dest].name}</Link>)}</div></section>}
+        <section className="mt-12"><h2 className="text-2xl">More guides</h2><ul className="mt-4 space-y-2">{relatedGuides(slug).map((s) => <li key={s}><Link to="/guides/$slug" params={{ slug: s }} className="text-primary underline-offset-4 hover:underline">{guideDocs[s]!.title}</Link></li>)}</ul></section></div></>);
   },
   notFoundComponent: () => <PageHead kicker="404" title="Guide not found." />,
 });
