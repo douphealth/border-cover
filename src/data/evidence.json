@@ -1,10 +1,10 @@
 {
-  "version": "atlas-rules-2.2",
+  "version": "atlas-rules-2.3",
   "observations": [
     {
-      "id": "aa-europe-2026-11-17",
+      "id": "aa-europe-2026-12-31",
       "sourceId": "aa",
-      "retrievedOn": "2026-11-17",
+      "retrievedOn": "2026-12-31",
       "method": "Direct HTML retrieval and automated passage inspection; not human editorial verification",
       "section": "European countries where you're covered to drive",
       "quotation": "The Gold and Platinum levels of comprehensive car insurance cover you for up to 90 days during the 12 months of your policy. The Silver level covers you for 30 days.",
@@ -16,9 +16,9 @@
       "conflicts": []
     },
     {
-      "id": "aa-ireland-2026-11-17",
+      "id": "aa-ireland-2026-12-31",
       "sourceId": "aa",
-      "retrievedOn": "2026-11-17",
+      "retrievedOn": "2026-12-31",
       "method": "Direct HTML retrieval and automated passage inspection; not human editorial verification",
       "section": "European countries where you're covered to drive",
       "quotation": "The Republic of Ireland is within the territorial limit of our car insurance, so policyholders get the same level as cover there as they do in the UK all year round.",
@@ -28,12 +28,753 @@
       "effectiveFrom": null,
       "policyEdition": null,
       "conflicts": []
+    },
+    {
+      "id": "govuk-minimum-2026-12-31",
+      "sourceId": "uk-government",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "If you’re driving in most European countries",
+      "quotation": "All UK vehicle insurance provides the minimum third party cover to drive in",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "mib-zone-2026-12-31",
+      "sourceId": "uk-mib",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Free circulation zone",
+      "quotation": "You don’t need to carry or display a Green Card",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "allianz-uk-silver-2026-12-31",
+      "sourceId": "allianz-uk-booklet",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "European cover, printed page 11",
+      "quotation": "for up to a maximum of 90 days during your period of cover",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "2025 edition",
+      "conflicts": []
+    },
+    {
+      "id": "allianz-uk-gold-2026-12-31",
+      "sourceId": "allianz-uk-booklet",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "European cover, printed page 11",
+      "quotation": "your car is not abroad for more than 180 days during your period of cover",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "2025 edition",
+      "conflicts": []
+    },
+    {
+      "id": "allianz-uk-ireland-2026-12-31",
+      "sourceId": "allianz-uk-booklet",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "European cover, printed page 11",
+      "quotation": "excluding the Republic of Ireland where this limit doesn’t apply",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "2025 edition",
+      "conflicts": []
+    },
+    {
+      "id": "saga-days-2026-12-31",
+      "sourceId": "saga",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Section I: Driving abroad, page 27",
+      "quotation": "Saga Standard: 90 days Saga Select: 180 days Saga Plus: No limit",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "December 2025",
+      "conflicts": []
+    },
+    {
+      "id": "admiral-days-2026-12-31",
+      "sourceId": "admiral",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "What car insurance do I need?",
+      "quotation": "It covers you up to a maximum of 90 days in a policy term.",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "aviva-uk-days-2026-12-31",
+      "sourceId": "aviva-uk-product-lines",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Foreign Use",
+      "quotation": "up to 90 days for one trip and up to 180 days during the year",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "first-central-days-2026-12-31",
+      "sourceId": "first-central",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Does my car insurance cover me to drive my car abroad?",
+      "quotation": "up to a maximum of 90 days’ free cover per policy year",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "axa-uk-days-2026-12-31",
+      "sourceId": "axa-uk",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Where am I covered to drive with my car insurance policy?",
+      "quotation": "the same level of cover you have selected for up to 90 days",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "direct-line-days-2026-12-31",
+      "sourceId": "direct-line-pdf",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Your car insurance cover in the rest of Europe, page 35",
+      "quotation": "for up to 90 days in every insured period",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "12/2026",
+      "conflicts": []
+    },
+    {
+      "id": "direct-line-ireland-2026-12-31",
+      "sourceId": "direct-line-pdf",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "If you drive in the Republic of Ireland, page 35",
+      "quotation": "gives you the same cover as you have within the territorial limits",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "12/2026",
+      "conflicts": []
+    },
+    {
+      "id": "direct-line-names-2026-12-31",
+      "sourceId": "direct-line-levels",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "How do I find out what car insurance product I have?",
+      "quotation": "renamed our cover levels when you come direct to Direct Line: Silver, Gold and Platinum",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "direct-line-auto-2026-12-31",
+      "sourceId": "direct-line",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Automatic Foreign Use",
+      "quotation": "you'll automatically be covered with comprehensive insurance for up to 90 days abroad",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "churchill-days-2026-12-31",
+      "sourceId": "churchill-pdf",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Your car insurance cover in the rest of Europe, page 32",
+      "quotation": "for up to 90 days in every insured period",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "12/2026",
+      "conflicts": []
+    },
+    {
+      "id": "churchill-ireland-2026-12-31",
+      "sourceId": "churchill-pdf",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "If you drive in the Republic of Ireland, page 32",
+      "quotation": "gives you the same cover as you have within the territorial limits",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "12/2026",
+      "conflicts": []
+    },
+    {
+      "id": "churchill-2025-2026-12-31",
+      "sourceId": "churchill-pdf-2025",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Essentials, Comp, page 32",
+      "quotation": "You’ll need to pay extra to add Foreign Use Extension",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": "12/2025",
+      "conflicts": []
+    },
+    {
+      "id": "esure-days-2026-12-31",
+      "sourceId": "esure",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "What does esure temporary European car insurance cover?",
+      "quotation": "the European cover you’re entitled to is up to 90 days",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "hastings-days-2026-12-31",
+      "sourceId": "hastings",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Cover levels",
+      "quotation": "Cover to drive in the EU (for up to 90 days at a time).",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "rac-days-2026-12-31",
+      "sourceId": "rac",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "60-day EU cover",
+      "quotation": "Your policy extends its standard coverage to Europe for up to 60 days.",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "marshmallow-days-2026-12-31",
+      "sourceId": "marshmallow",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Plan comparison table",
+      "quotation": "Cover to drive in Europe 60 days 90 days 100 days 120 days",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "aviva-ie-days-2026-12-31",
+      "sourceId": "aviva-ie",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Can I drive abroad with Aviva car insurance?",
+      "quotation": "for travel within EU member states for up to 31 days",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "allianz-ie-days-2026-12-31",
+      "sourceId": "allianz-ie-wording",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Where your car is insured, PDF page 6",
+      "quotation": "to cover you for up to 60 days in any period of insurance",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "123ie-days-2026-12-31",
+      "sourceId": "123ie",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "EU Member States",
+      "quotation": "you can request to extend your full Irish policy cover for up to 30 days",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "progressive-canada-2026-12-31",
+      "sourceId": "progressive",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Car insurance for visitors to Canada",
+      "quotation": "Your U.S. policy automatically covers you in Canada",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "geico-canada-2026-12-31",
+      "sourceId": "geico",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Does Your Car Insurance Cover You In Canada?",
+      "quotation": "your regular auto insurance policy will cover you in Canada",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "usaa-canada-2026-12-31",
+      "sourceId": "usaa",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Will my auto insurance cover me if I drive to Mexico or Canada?",
+      "quotation": "covers you for bodily injury and property damage liability",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "usaa-mexico-2026-12-31",
+      "sourceId": "usaa",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "Will my auto insurance cover me if I drive to Mexico or Canada?",
+      "quotation": "Your USAA auto policy doesn’t provide the required coverage in Mexico.",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "statefarm-mexico-2026-12-31",
+      "sourceId": "statefarm-mx",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "What do you need to cross the border in a vehicle?",
+      "quotation": "auto insurance from a Mexican company that includes liability coverage",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
+    },
+    {
+      "id": "icbc-us-2026-12-31",
+      "sourceId": "icbc",
+      "retrievedOn": "2026-12-31",
+      "method": "Page or booklet retrieved and passage located automatically; not human editorial verification",
+      "section": "You're covered in Canada and the U.S. on vacation",
+      "quotation": "Your Autoplan insurance covers you anywhere in Canada and the United States",
+      "humanVerifiedOn": null,
+      "reviewer": null,
+      "reviewDue": null,
+      "effectiveFrom": null,
+      "policyEdition": null,
+      "conflicts": []
     }
   ],
   "claims": [
-    { "id": "uk-aa-silver-europe-allowance", "market": "uk", "insurer": "aa", "product": "AA car insurance", "tier": "silver", "destinationScope": "verifiedDestinationsExceptIreland", "rule": "annual", "value": 30, "observationIds": ["aa-europe-2026-11-17"] },
-    { "id": "uk-aa-gold-europe-allowance", "market": "uk", "insurer": "aa", "product": "AA car insurance", "tier": "gold", "destinationScope": "verifiedDestinationsExceptIreland", "rule": "annual", "value": 90, "observationIds": ["aa-europe-2026-11-17"] },
-    { "id": "uk-aa-platinum-europe-allowance", "market": "uk", "insurer": "aa", "product": "AA car insurance", "tier": "platinum", "destinationScope": "verifiedDestinationsExceptIreland", "rule": "annual", "value": 90, "observationIds": ["aa-europe-2026-11-17"] },
-    { "id": "uk-aa-ireland-territory", "market": "uk", "insurer": "aa", "product": "AA car insurance", "tier": "all", "destinationScope": "ie", "rule": "territorialException", "value": true, "observationIds": ["aa-ireland-2026-11-17"] }
+    {
+      "id": "uk-aa-silver-europe-allowance",
+      "market": "uk",
+      "insurer": "aa",
+      "product": "AA car insurance",
+      "tier": "silver",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 30,
+      "observationIds": [
+        "aa-europe-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aa-gold-europe-allowance",
+      "market": "uk",
+      "insurer": "aa",
+      "product": "AA car insurance",
+      "tier": "gold",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "aa-europe-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aa-platinum-europe-allowance",
+      "market": "uk",
+      "insurer": "aa",
+      "product": "AA car insurance",
+      "tier": "platinum",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "aa-europe-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aa-ireland-territory",
+      "market": "uk",
+      "insurer": "aa",
+      "product": "AA car insurance",
+      "tier": "all",
+      "destinationScope": "ie",
+      "rule": "territorialException",
+      "value": true,
+      "observationIds": [
+        "aa-ireland-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-allianz-silver-allowance",
+      "market": "uk",
+      "insurer": "allianz-uk",
+      "product": "Allianz Online car insurance",
+      "tier": "silver",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "allianz-uk-silver-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-allianz-gold-allowance",
+      "market": "uk",
+      "insurer": "allianz-uk",
+      "product": "Allianz Online car insurance",
+      "tier": "gold",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "allianz-uk-gold-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-allianz-bronze-allowance",
+      "market": "uk",
+      "insurer": "allianz-uk",
+      "product": "Allianz Online car insurance",
+      "tier": "bronze",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "allianz-uk-gold-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-allianz-ireland",
+      "market": "uk",
+      "insurer": "allianz-uk",
+      "product": "Allianz Online car insurance",
+      "tier": "all",
+      "destinationScope": "ie",
+      "rule": "territorialException",
+      "value": true,
+      "observationIds": [
+        "allianz-uk-ireland-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-saga-standard-allowance",
+      "market": "uk",
+      "insurer": "saga",
+      "product": "Saga car insurance",
+      "tier": "standard",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "saga-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-saga-select-allowance",
+      "market": "uk",
+      "insurer": "saga",
+      "product": "Saga car insurance",
+      "tier": "select",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "saga-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-admiral-allowance",
+      "market": "uk",
+      "insurer": "admiral",
+      "product": "Admiral car insurance",
+      "tier": "comprehensive",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "admiral-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aviva-foreign-use-allowance",
+      "market": "uk",
+      "insurer": "aviva-uk",
+      "product": "Aviva car insurance",
+      "tier": "foreign-use",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "aviva-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aviva-aviva-allowance",
+      "market": "uk",
+      "insurer": "aviva-uk",
+      "product": "Aviva car insurance",
+      "tier": "aviva",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "aviva-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aviva-aviva-gold-allowance",
+      "market": "uk",
+      "insurer": "aviva-uk",
+      "product": "Aviva car insurance",
+      "tier": "aviva-gold",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "aviva-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aviva-aviva-platinum-allowance",
+      "market": "uk",
+      "insurer": "aviva-uk",
+      "product": "Aviva car insurance",
+      "tier": "aviva-platinum",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "aviva-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-aviva-avivaplus-premium-allowance",
+      "market": "uk",
+      "insurer": "aviva-uk",
+      "product": "Aviva car insurance",
+      "tier": "avivaplus-premium",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 180,
+      "observationIds": [
+        "aviva-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-1stcentral-allowance",
+      "market": "uk",
+      "insurer": "first-central",
+      "product": "1st Central car insurance",
+      "tier": "standard",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "first-central-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-axa-allowance",
+      "market": "uk",
+      "insurer": "axa-uk",
+      "product": "AXA car insurance",
+      "tier": "axa",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "axa-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-axa-plus-allowance",
+      "market": "uk",
+      "insurer": "axa-uk",
+      "product": "AXA car insurance",
+      "tier": "axa-plus",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "axa-uk-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-direct-line-platinum-allowance",
+      "market": "uk",
+      "insurer": "direct-line",
+      "product": "Direct Line car insurance",
+      "tier": "comp-plus",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "direct-line-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-direct-line-ireland",
+      "market": "uk",
+      "insurer": "direct-line",
+      "product": "Direct Line car insurance",
+      "tier": "all",
+      "destinationScope": "ie",
+      "rule": "territorialException",
+      "value": true,
+      "observationIds": [
+        "direct-line-ireland-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-churchill-platinum-allowance",
+      "market": "uk",
+      "insurer": "churchill",
+      "product": "Churchill car insurance",
+      "tier": "comp-plus",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "churchill-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-churchill-gold-allowance",
+      "market": "uk",
+      "insurer": "churchill",
+      "product": "Churchill car insurance",
+      "tier": "gold",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 90,
+      "observationIds": [
+        "churchill-days-2026-12-31"
+      ]
+    },
+    {
+      "id": "uk-churchill-ireland",
+      "market": "uk",
+      "insurer": "churchill",
+      "product": "Churchill car insurance",
+      "tier": "all",
+      "destinationScope": "ie",
+      "rule": "territorialException",
+      "value": true,
+      "observationIds": [
+        "churchill-ireland-2026-12-31"
+      ]
+    },
+    {
+      "id": "ie-allianz-allowance",
+      "market": "ie",
+      "insurer": "allianz-ie",
+      "product": "Allianz Ireland car insurance",
+      "tier": "motor",
+      "destinationScope": "verifiedDestinationsExceptIreland",
+      "rule": "annual",
+      "value": 60,
+      "observationIds": [
+        "allianz-ie-days-2026-12-31"
+      ]
+    }
   ]
 }

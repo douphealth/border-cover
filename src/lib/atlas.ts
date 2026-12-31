@@ -31,7 +31,9 @@ export const coverBySlug = (s: string) => covers.find((c) => c.slug === s);
 
 export type Block = { t: string; x: string };
 export type Doc = { title: string; description: string; blocks: Block[] };
-export const guideDocs = guides as Record<string, Doc>;
+/** A guide: `trip` is [home market, insurer, plan, destination] for the link to the checker. */
+export type Guide = Doc & { answer: string; trip: string[]; sources: string[] };
+export const guideDocs = guides as Record<string, Guide>;
 export const staticDocs = pages as Record<string, Doc>;
 
 export function evaluateCover(c: CoverPage, days = 14) {

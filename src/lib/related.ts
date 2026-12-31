@@ -7,6 +7,7 @@ export const ring = <T,>(list: T[], i: number, n: number): T[] =>
 /** Home market and destination each guide is about, as used by the insurer pages. */
 export const GUIDE_TOPIC: Record<string, { market: string; dest?: string }> = {
   "uk-car-insurance-in-france": { market: "uk", dest: "fr" },
+  "uk-car-insurance-in-spain": { market: "uk", dest: "es" },
   "uk-car-insurance-in-ireland": { market: "uk", dest: "ie" },
   "uk-green-card-rules": { market: "uk" },
   "ie-car-insurance-in-uk": { market: "ie", dest: "gb" },

@@ -33,11 +33,26 @@ describe("Published allowances and unresolved inputs", () => {
   it("invalid calendar dates fail", () => { expect(tripDates({departure:"2026-02-30",returnDate:"2026-03-01"}).error).toBeDefined(); });
   it("negative prior usage fails", () => { expect(() => aa("silver",14,-1)).toThrow(); });
 });
+describe("Terms read on 31 December 2026", () => {
+  const uk = (insurer: string, tier: string, destination = "fr", days = 14, used: number | null = 0) => evaluate({ market: "uk", insurer, tier, destination, days, used }, policies);
+  it("a trip longer than the whole allowance is over the limit even when earlier days are unknown", () => { const r = uk("aa","silver","fr",100,null); expect(r.exceeded).toBe(true); expect(r.status).toBe("limited"); expect(r.reason).toContain("longer than the whole 30-day"); expect(uk("aa","silver","fr",30,null).exceeded).toBe(false); });
+  it("Churchill Gold and Platinum both have 90 policy-year days with a 90/91 boundary", () => { for (const tier of ["gold","comp-plus"]) { expect(uk("churchill",tier,"fr",90).status).toBe("confirmed"); expect(uk("churchill",tier,"fr",91).status).toBe("limited"); } });
+  it("Direct Line Gold without the extension stays at the legal minimum in France", () => { expect(uk("direct-line","comp-no").level).toBe("minimum"); expect(uk("direct-line","comp-plus").annual).toBe(90); });
+  it("Direct Line and Churchill give the UK level in the Republic of Ireland for every plan", () => { for (const insurer of ["direct-line","churchill"]) for (const t of policies.insurers.find((i) => i.id===insurer)?.tiers ?? []) { const r = uk(insurer,t.id,"ie",200); expect(r.level).toBe("same"); expect(r.status).toBe("confirmed"); expect(r.reason).toContain("12/2026"); } });
+  it("published days without a stated level never become full cover or an exclusion", () => { for (const [insurer,tier] of [["hastings","premier"],["marshmallow","plus"]] as const) { const r = uk(insurer,tier); expect(r.status).toBe("needs-check"); expect(r.level).toBe("minimum"); expect(r.benefits.ownCar.state).toBe("confirmation-required"); } });
+  it("RAC days are published without a counting rule", () => { const r = uk("rac","car"); expect(r.unspecified).toBe(60); expect(r.status).toBe("needs-check"); expect(uk("rac","car","fr",61).exceeded).toBe(true); });
+  it("esure does not list Montenegro, and the minimum there rests on the MIB", () => { const r = uk("esure","comprehensive","me"); expect(r.level).toBe("minimum"); expect(r.annual).toBeNull(); expect(r.sourceIds).toContain("uk-mib"); expect(uk("other-uk","unknown","me").sourceIds.filter((s: string) => s === "uk-government").length).toBeLessThanOrEqual(1); });
+});
 describe("Dataset integrity and sharing", () => {
-  it("counts distinguish 24 named and 6 generic profiles", () => { expect(datasetStats.namedProfiles).toBe(24); expect(datasetStats.fallbackProfiles).toBe(6); expect(datasetStats.countries).toBe(58); expect(eligibleCountries("uk")).toHaveLength(56); });
+  it("counts distinguish 26 named and 6 generic profiles", () => { expect(datasetStats.namedProfiles).toBe(26); expect(datasetStats.fallbackProfiles).toBe(6); expect(datasetStats.countries).toBe(58); expect(eligibleCountries("uk")).toHaveLength(56); });
   it("all listed cover pages resolve an insurer and destination", () => { for (const c of covers) { expect(policies.insurers.some((i) => i.id===c.insurer && i.market===c.market)).toBe(true); expect(Object.keys(policies.countries)).toContain(c.dest); } });
   it("every insurer source resolves", () => { for (const i of policies.insurers) for (const id of i.sourceIds) expect(Object.keys(policies.sources)).toContain(id); });
-  it("observed AA claims match the rule data", () => { for (const c of evidence.claims.filter((c) => c.rule==="annual")) { expect(aa(c.tier).annual).toBe(c.value); } });
+  it("observed AA claims match the rule data", () => { for (const c of evidence.claims.filter((c) => c.rule==="annual" && c.insurer==="aa")) { expect(aa(c.tier).annual).toBe(c.value); } });
+  it("every observed yearly limit matches the rule data of its insurer and plan", () => { for (const c of evidence.claims.filter((c) => c.rule==="annual")) { expect(evaluate({ market: c.market, insurer: c.insurer, tier: c.tier, destination: "fr", days: 14, used: 0 }, policies).annual, c.id).toBe(c.value); } });
+  it("every observed Ireland exception removes the yearly limit there", () => { for (const c of evidence.claims.filter((c) => c.rule==="territorialException")) { const i = policies.insurers.find((i) => i.id===c.insurer); for (const t of i?.tiers ?? []) expect(evaluate({ market: c.market, insurer: c.insurer, tier: t.id, destination: "ie", days: 14, used: 0 }, policies).annual, `${c.id} ${t.id}`).toBeNull(); } });
+  it("quotations stay short", () => { for (const o of evidence.observations.slice(2)) expect(o.quotation.split(" ").length, o.id).toBeLessThanOrEqual(15); });
+  it("every source record carries its own id", () => { for (const [id, s] of Object.entries(policies.sources)) expect((s as { id?: string }).id).toBe(id); });
   it("share link preserves exact scenario including unknown usage", () => { const s = {...defaultScenario,used:null,stops:["fr","be"]}; expect(parseScenario(scenarioHash(s))).toEqual(s); });
+  it("a trip of up to 365 days can be shared, a longer one cannot", () => { const s = {...defaultScenario,days:200}; expect(parseScenario(scenarioHash(s))).toEqual(s); expect(() => scenarioHash({...defaultScenario,days:366})).toThrow(); });
   it("invalid shared inputs are rejected", () => { expect(parseScenario('#trip='+encodeURIComponent(JSON.stringify({...defaultScenario,days:-1})))).toBeNull(); });
 });

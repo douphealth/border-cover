@@ -35,6 +35,10 @@ export function seoPreflight(request: Request): Response | null {
     return new Response(`google.com, ${ADSENSE.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0
 `, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
+  // Browsers and search engines still ask for /favicon.ico; the site icon is an SVG.
+  if (url.pathname === "/favicon.ico" && SEO.logo) {
+    return new Response(null, { status: 301, headers: { location: SEO.logo, "cache-control": "public, max-age=86400" } });
+  }
   const redirectHosts = [SEO.pagesDevHost, `www.${CANON_HOST}`].filter(Boolean) as string[];
   if (redirectHosts.includes(host)) {
     return Response.redirect(`${ORIGIN}${url.pathname}${url.search}`, 301);

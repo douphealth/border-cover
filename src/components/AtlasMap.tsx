@@ -8,9 +8,9 @@ const VIEWS = {
   europe: { lon: [-25, 50], lat: [30, 68] },
 } as const;
 
-type Props = { market: string; insurer: string; tier: string; days: number; used?: number | null; departure?: string; returnDate?: string; renewal?: string; onPick?: (code: string) => void; selected?: string[] };
+type Props = { market: string; insurer: string; tier: string; days: number; used?: number | null; departure?: string; returnDate?: string; renewal?: string; onPick?: (code: string) => void; hint?: string; selected?: string[] };
 
-export function AtlasMap({ market, insurer, tier, days, used = 0, departure = "", returnDate = "", renewal = "", onPick, selected = [] }: Props) {
+export function AtlasMap({ market, insurer, tier, days, used = 0, departure = "", returnDate = "", renewal = "", onPick, hint, selected = [] }: Props) {
   const defaultView = market === "uk" || market === "ie" ? "europe" : "world";
   const [view, setView] = useState<keyof typeof VIEWS>(defaultView);
   const [hover, setHover] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export function AtlasMap({ market, insurer, tier, days, used = 0, departure = ""
 
   return (
     <div className="relative overflow-hidden rounded-lg border bg-card">
-      <p className="border-b px-5 py-3 text-xs text-muted-foreground">{Object.keys(results).length} eligible international destinations. Domestic destinations excluded. Counts include countries outside the current map view.</p>
+      <p className="border-b px-5 py-3 text-xs text-muted-foreground">{Object.keys(results).length} eligible international destinations. Domestic destinations excluded. Counts include countries outside the current map view.{hint && <span className="block font-semibold text-foreground">{hint}</span>}</p>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
         <div className="flex gap-1 rounded-full bg-muted p-1 text-xs font-semibold">
           {(["europe", "world"] as const).map((k) => (
@@ -46,7 +46,7 @@ export function AtlasMap({ market, insurer, tier, days, used = 0, departure = ""
           ))}
         </div>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full grid-paper" role="img" aria-label="Map of destinations coloured by cover status">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full grid-paper" role="group" aria-label="Map of destinations coloured by cover status. The same results are listed below the map.">
         {Array.from({ length: 13 }).map((_, i) => <line key={"v" + i} x1={(i * W) / 12} x2={(i * W) / 12} y1={0} y2={H} stroke="var(--grid)" />)}
         {Object.entries(results).map(([code, r]: any) => {
           const c = COORDS[code]; if (!c) return null;
@@ -60,7 +60,7 @@ export function AtlasMap({ market, insurer, tier, days, used = 0, departure = ""
           const [x, y] = proj(c); if (x < -20 || x > W + 20 || y < -20 || y > H + 20) return null;
           const sel = selected.includes(code);
           return (
-            <g key={code} role={onPick ? "button" : undefined} tabIndex={0} aria-label={`${countries[code].name}: ${STATUS[r.status].label}`} onFocus={() => setHover(code)} onBlur={() => setHover(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick?.(code); } }} className="cursor-pointer" onMouseEnter={() => setHover(code)} onMouseLeave={() => setHover(null)} onClick={() => onPick?.(code)}>
+            <g key={code} role={onPick ? "button" : "img"} tabIndex={0} aria-label={`${countries[code].name}: ${STATUS[r.status].label}`} onFocus={() => setHover(code)} onBlur={() => setHover(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick?.(code); } }} className="cursor-pointer" onMouseEnter={() => setHover(code)} onMouseLeave={() => setHover(null)} onClick={() => onPick?.(code)}>
               <circle cx={x} cy={y} r={14} fill="transparent" />
               {sel && <circle cx={x} cy={y} r={9} fill="none" stroke="var(--primary)" strokeWidth={2} />}
               <circle cx={x} cy={y} r={hover === code ? 7 : 4.5} fill={STATUS[r.status].dot} stroke="var(--background)" strokeWidth={1.5} style={{ transition: "r .2s" }} />

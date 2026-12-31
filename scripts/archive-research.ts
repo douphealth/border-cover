@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { evidenceSchema } from "../src/lib/provenance";
+import { evidenceSchema } from "../src/lib/evidence-schema";
 
 // Offline release tooling only; never imported into SSR or browser code.
 const research = evidenceSchema.parse(JSON.parse(await readFile("src/data/evidence.json", "utf8")));

@@ -5,12 +5,20 @@ import { seo } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { countries, covers, flag, guideDocs, insurers, type CoverPage } from "@/lib/atlas";
 import rivieraDrive from "@/assets/riviera-drive.jpg";
+import avif768 from "@/assets/riviera-drive-768.avif";
+import avif1280 from "@/assets/riviera-drive-1280.avif";
+import avif1920 from "@/assets/riviera-drive-1920.avif";
+import webp768 from "@/assets/riviera-drive-768.webp";
+import webp1280 from "@/assets/riviera-drive-1280.webp";
+import webp1920 from "@/assets/riviera-drive-1920.webp";
 
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [...seo("BorderCover Atlas — Overseas car insurance research", "Compare published overseas motor cover, trip allowances, transit-country conditions and original evidence. Personal policy confirmation remains essential.")] }),
+  head: () => ({ meta: [...seo("Is your car insured abroad? Check by insurer and country | BorderCover Atlas", "Choose your insurer, plan, countries and days. See what the insurer publishes for driving your own car abroad, how many days you have, and the original text.")] }),
   component: Index,
 });
+// On a phone the photo sits behind a dark shade, so the 1280-pixel file is enough even for sharp screens.
+const HERO_SIZES = "(max-width: 719px) 420px, 100vw";
 const GUIDES = Object.entries(guideDocs);
 // Cover pages grouped by destination, biggest group first.
 const BY_DEST = Object.entries(
@@ -21,7 +29,11 @@ const insurerName = (c: CoverPage) => insurers.find((i) => i.id === c.insurer &&
 function Index() {
   return <div className="home-page">
     <section className="drive-hero relative isolate overflow-hidden">
-      <img src={rivieraDrive} alt="A silver car on a winding Mediterranean coastal road" width={1920} height={1024} fetchPriority="high" className="drive-hero-image absolute inset-0 h-full w-full object-cover" />
+      <picture>
+        <source type="image/avif" srcSet={`${avif768} 768w, ${avif1280} 1280w, ${avif1920} 1920w`} sizes={HERO_SIZES} />
+        <source type="image/webp" srcSet={`${webp768} 768w, ${webp1280} 1280w, ${webp1920} 1920w`} sizes={HERO_SIZES} />
+        <img src={rivieraDrive} alt="A silver car on a winding Mediterranean coastal road" width={1920} height={1024} fetchPriority="high" className="drive-hero-image absolute inset-0 h-full w-full object-cover" />
+      </picture>
       <div className="drive-hero-shade absolute inset-0" />
       <div className="relative mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8">
         <div className="hero-copy max-w-xl py-10">
@@ -72,7 +84,7 @@ function Index() {
             <p className="mt-1 text-xs text-muted-foreground">{list.length} insurer {list.length === 1 ? "page" : "pages"}, each linked to the published wording</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {list.map((c) => (
-                <li key={c.slug}><Link to="/cover/$slug" params={{ slug: c.slug }} className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-primary">{insurerName(c)}<span className="font-mono text-[10px] uppercase opacity-60">{c.market}</span></Link></li>
+                <li key={c.slug}><Link to="/cover/$slug" params={{ slug: c.slug }} className="touch-row inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-primary">{insurerName(c)}<span className="font-mono text-[10px] uppercase opacity-60">{c.market}</span></Link></li>
               ))}
             </ul>
           </div>

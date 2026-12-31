@@ -33,7 +33,7 @@
       },
       {
         "t": "p",
-        "x": "The imported research snapshot is dated 2026-11-01. Source records retain their imported dates and review notes; these do not establish a named human verification. Exact automated observations carry a separate retrieval date. Missing policy editions, quotations, reviewer names and review deadlines are shown as missing."
+        "x": "The research was last updated on 2026-12-31. On that day we read 32 of the 44 source records again or for the first time. The others keep their earlier date, because the site refuses automated reading or the document could not be read again. A date shows when a source was read, not that a named person approved it. Exact automated observations carry a separate retrieval date. Missing policy editions, quotations, reviewer names and review deadlines are shown as missing."
       },
       {
         "t": "p",
@@ -53,7 +53,7 @@
       },
       {
         "t": "p",
-        "x": "The register includes six markets, named insurer profiles and generic fallback profiles. Every market remains a research preview until its material rules have accountable claim-level review. AA France and Ireland have recorded automated quotations, not human approvals."
+        "x": "The register covers six home markets, with named insurers and a general entry for every other insurer. Every market is a research preview until its rules are approved by a named person. For the UK and Ireland, most day limits are backed by a short quotation that was located automatically. These quotations are not human approvals."
       },
       {
         "t": "h2",
@@ -61,7 +61,7 @@
       },
       {
         "t": "p",
-        "x": "This release does not quote, sell or bind insurance and includes no paid rankings or affiliate tracking links. Confirm your policy schedule, tier, drivers, route, travel dates, endorsements, business use and destination law with your insurer. Legal assessment of launch-market wording remains outstanding."
+        "x": "We do not quote, sell or bind insurance, and there are no paid rankings. No insurer link earns us money. Insurer pages also show a marked box with car equipment on Amazon; those are affiliate links, and we may earn a commission if you buy. They never change a result. Confirm your policy schedule, tier, drivers, route, travel dates, endorsements, business use and destination law with your insurer. Legal assessment of launch-market wording remains outstanding."
       }
     ]
   },
@@ -79,7 +79,7 @@
       },
       {
         "t": "p",
-        "x": "Share creates a URL fragment containing the research release identifier, selected market, insurer, plan, countries, days, previous usage and any entered travel dates. An unavailable historical release is not silently replayed against current rules. Anyone holding the link can read those inputs. Fragments are not normally sent in web requests to the host, but people can copy or disclose them. Share only what you are comfortable revealing."
+        "x": "Share creates a URL fragment containing the research release identifier, selected market, insurer, plan, countries, days, previous usage and any entered travel dates. A link from an earlier release fills in the trip again and says clearly that the answer now uses newer research. Anyone holding the link can read those inputs. Fragments are not normally sent in web requests to the host, but people can copy or disclose them. Share only what you are comfortable revealing."
       },
       {
         "t": "h2",
@@ -173,7 +173,7 @@
       },
       {
         "t": "p",
-        "x": "This release contains no affiliate tracking links, sponsored insurer rankings, price quotes or lead capture. If this changes, the relevant relationships must be disclosed."
+        "x": "Insurer pages show a marked box with links to car equipment on Amazon. These are affiliate links: as an Amazon Associate we earn from qualifying purchases. There are no affiliate links to insurers, no sponsored rankings, no price quotes and no collection of contact details for sales."
       },
       {
         "t": "h3",
