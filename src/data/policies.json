@@ -1,15 +1,15 @@
 {
   "product": "BorderCover Atlas",
-  "checkedOn": "2026-11-01",
+  "checkedOn": "2026-12-31",
   "sources": {
     "uk-government": {
       "id": "uk-government",
       "title": "UK Government — Vehicle insurance when driving abroad",
       "publisher": "GOV.UK",
       "url": "https://www.gov.uk/vehicle-insurance/driving-abroad",
-      "finding": "Minimum UK third-party cover and Green Card guidance.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "finding": "All UK vehicle insurance gives the minimum third-party cover in the EU, Andorra, Bosnia and Herzegovina, Iceland, Liechtenstein, Norway, Serbia and Switzerland. No Green Card is needed there or in Montenegro.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Government / statutory guidance",
       "liveMonitorAvailable": true
     },
@@ -18,9 +18,9 @@
       "title": "Motor Insurers’ Bureau — Insurance and accident advice for driving abroad",
       "publisher": "Motor Insurers’ Bureau",
       "url": "https://www.mib.org.uk/learn-about-insurance/driving-abroad/",
-      "finding": "Free-circulation area; Green Card-required countries; digital Green Card acceptance from January 2025.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "finding": "Free-circulation zone (EEA, Andorra, Bosnia and Herzegovina, Montenegro, Serbia, Switzerland): UK insurance gives the minimum cover without a Green Card. Green Card proof is needed in Albania, Azerbaijan, Moldova, North Macedonia, Tunisia, Turkey and Ukraine.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Government / statutory guidance",
       "liveMonitorAvailable": true
     },
@@ -30,8 +30,8 @@
       "publisher": "AA Insurance",
       "url": "https://www.theaa.com/car-insurance/advice/driving-abroad-in-europe",
       "finding": "Silver 30 days and Gold/Platinum 90 days per policy year; Ireland exception.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -52,10 +52,11 @@
       "publisher": "Allianz UK",
       "url": "https://www.allianz.co.uk/content/dam/onemarketing/azuk/allianzcouk/allianz-car-insurance/docs/allianz-online/Allianz-Online-Car-Document-of-Insurance-42025-2025.pdf",
       "finding": "Section: Territorial limits and European cover, printed p.11. Ireland excluded from foreign-day limit.",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-31",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": false,
-      "reviewType": "Previously documented source; not revalidated in this release"
+      "reviewType": "Policy booklet read again on 31 December 2026; the finding still matches the text",
+      "documentEdition": "Allianz Online Document of Insurance, 2025 edition, printed page 11"
     },
     "saga": {
       "id": "saga",
@@ -63,9 +64,9 @@
       "publisher": "Saga Car Insurance",
       "url": "https://www.saga.co.uk/helix-contentlibrary/saga/insurance/pdfs/car/saga-car-insurance-policy-book-december-2025.pdf?cd=view",
       "finding": "Section I, printed pp.27–28. Standard 90; Select 180; Plus unlimited per policy year, permitted destinations.",
-      "checkedOn": "2026-10-31",
+      "checkedOn": "2026-12-31",
       "documentEdition": "December 2025 policy book, Section I, printed pages 27–28",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "reviewType": "Policy booklet read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": false
     },
@@ -86,8 +87,8 @@
       "publisher": "Admiral",
       "url": "https://www.admiral.com/magazine/guides/motor/driving-in-europe",
       "finding": "Non-Essential comprehensive tiers: 90-day European cover per policy term. Essential excluded.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -97,8 +98,8 @@
       "publisher": "1st Central",
       "url": "https://help.1stcentralinsurance.com/motor/cover-details/does-my-car-insurance-cover-me-to-drive-my-car-abroad",
       "finding": "90 days per policy year, same domestic cover within specified Europe, and notice to insurer required before departure.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -108,8 +109,8 @@
       "publisher": "Aviva UK",
       "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/european-car-insurance/",
       "finding": "Foreign Use is optional on Aviva Signature comprehensive; 90 days per trip and 180 days per year when included, specific product exclusions.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -119,10 +120,10 @@
       "publisher": "Aviva Ireland",
       "url": "https://www.aviva.ie/insurance/car-insurance/",
       "finding": "Automatic EU extension to 31 days; policy level and exclusions vary. UK included in territorial scope.",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-31",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": false,
-      "reviewType": "Previously documented source; not revalidated in this release"
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text"
     },
     "allianz-ie": {
       "id": "allianz-ie",
@@ -141,10 +142,11 @@
       "publisher": "Allianz Ireland",
       "url": "https://www.allianz.ie/content/dam/onemarketing/azie/allianz-ireland/en_us/documents/documents---car-insurance/eaa/Motor-Policy-Wording-remediation.pdf",
       "finding": "Irish territorial limits and legal minimum in Europe; automatic extension 60 days per insurance period.",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-31",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": false,
-      "reviewType": "Previously documented source; not revalidated in this release"
+      "reviewType": "Policy booklet read again on 31 December 2026; the finding still matches the text",
+      "documentEdition": "Motor policy wording, “Where your car is insured”, PDF page 6"
     },
     "123ie": {
       "id": "123ie",
@@ -152,8 +154,8 @@
       "publisher": "123.ie",
       "url": "https://www.123.ie/customer-care/driving-abroad-cover",
       "finding": "EU minimum legal cover automatically; full Irish cover for up to 30 days requires arrangement before travel.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -174,8 +176,8 @@
       "publisher": "Progressive",
       "url": "https://www.progressive.com/answers/international-car-insurance/",
       "finding": "Progressive US policies apply in Canada; separate Mexican liability; limited exception in parts of Texas.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -196,8 +198,8 @@
       "publisher": "USAA",
       "url": "https://www.usaa.com/support/insurance/auto/faq",
       "finding": "Canada liability meets legal requirements for own car; Mexico requires Mexican issued liability; Canadian rental coverage differs.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -207,8 +209,8 @@
       "publisher": "GEICO",
       "url": "https://www.geico.com/living/does-my-car-insurance-cover-me-in-canada-and-mexico/",
       "finding": "GEICO confirms US auto cover in Canada. Typical US personal auto insurance does not extend to Mexico; separate locally valid protection is needed.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -218,8 +220,8 @@
       "publisher": "ICBC",
       "url": "https://icbc.com/insurance/moving-travelling/driving-outside-bc",
       "finding": "Autoplan coverage extends across Canada and US for vacation driving.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Direct publicly accessible HTML page reviewed against published statement",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": true
     },
@@ -262,11 +264,12 @@
       "publisher": "Aviva UK",
       "title": "Car insurance product tiers and Foreign Use included as standard",
       "url": "https://www.aviva.co.uk/insurance/motor/car-insurance/",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-31",
       "finding": "Aviva describes its current product lines and features; Foreign Use still depends on the issued policy and selected product. Check the individual Foreign Use terms.",
       "recordType": "Insurer guidance",
       "liveMonitorAvailable": false,
-      "reviewType": "Previously documented source; not revalidated in this release"
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
+      "id": "aviva-uk-product-lines"
     },
     "axa-uk": {
       "id": "axa-uk",
@@ -274,8 +277,8 @@
       "publisher": "AXA UK",
       "url": "https://www.axa.co.uk/car-insurance/types-of-car-insurance/",
       "finding": "AXA describes the same cover as selected in the UK for up to 90 days per policy year in listed European countries. Its European-driving guide excludes courtesy-car cover abroad. Verify the individual issued policy schedule.",
-      "checkedOn": "2026-10-31",
-      "reviewType": "Official insurer website text inspected against published annual allowance and territorial country list; not a customer schedule",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer product guidance",
       "liveMonitorAvailable": true
     },
@@ -293,35 +296,35 @@
     "direct-line": {
       "id": "direct-line",
       "publisher": "Direct Line",
-      "title": "Comprehensive Plus automatic foreign use",
-      "url": "https://www.directline.com/car-cover/comprehensive-plus",
-      "finding": "Comprehensive Plus includes automatic comprehensive foreign-use cover for up to 90 days abroad; policy terms apply.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "title": "Platinum car insurance: Automatic Foreign Use",
+      "url": "https://www.directline.com/car-cover/platinum",
+      "finding": "Platinum includes automatic comprehensive cover for up to 90 days abroad. The old Comprehensive Plus page now leads here.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer product overview",
       "liveMonitorAvailable": false
     },
     "direct-line-pdf": {
       "id": "direct-line-pdf",
       "publisher": "Direct Line",
-      "title": "Direct Line motor policy booklet, where you can drive",
-      "url": "https://assets.directline.com/motor-docs/policy-booklet-1225.pdf",
-      "finding": "Booklet page 35: Comp+ European foreign-use extension up to 90 days per insured period; the Republic of Ireland is within the home territorial benefit.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "title": "Direct Line car insurance policy booklet, “Where you can drive”",
+      "url": "https://assets.directline.com/motor-docs/policy-booklet-1226.pdf",
+      "finding": "Pages 35–36. Platinum: same cover in the listed European countries for up to 90 days in every insured period. Gold, Silver and third party, fire and theft: only with the paid Foreign Use Extension, otherwise the legal minimum. Republic of Ireland: same cover as in the UK.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Policy booklet read on 31 December 2026; replaces the 12/2025 edition",
       "recordType": "Insurer PDF policy booklet",
       "liveMonitorAvailable": false,
-      "documentEdition": "Direct Line policy booklet 12/2025",
+      "documentEdition": "Direct Line policy booklet 12/2026 (B4C DL M PB 1226)",
       "pdfPages": "35-36"
     },
     "churchill": {
       "id": "churchill",
       "publisher": "Churchill",
-      "title": "Comprehensive Plus car insurance",
+      "title": "Platinum car insurance: Automatic Foreign Use",
       "url": "https://www.churchill.com/car-insurance/options/comprehensive-plus",
-      "finding": "Churchill describes automatic comprehensive foreign-use cover for up to 90 days; confirm the policy edition and destination.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "finding": "Platinum includes automatic comprehensive cover for up to 90 days abroad, without telling Churchill first. The address still carries the old name, Comprehensive Plus.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer product overview",
       "liveMonitorAvailable": false,
       "documentEdition": "Website product page (no booklet edition supplied)"
@@ -354,9 +357,9 @@
       "publisher": "esure",
       "title": "European car insurance guidance",
       "url": "https://www.esure.com/car-insurance/european-cover",
-      "finding": "Published European same-as-home level cover up to 90 days; day-counting basis is not explicit in this overview.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "finding": "Same cover as in the UK for up to 90 days in the EU, Andorra, Bosnia and Herzegovina, Iceland, Liechtenstein, Norway, Serbia and Switzerland. The page does not say whether the 90 days are per trip or per year.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer product overview",
       "liveMonitorAvailable": false
     },
@@ -366,8 +369,8 @@
       "title": "Does my U.S. car insurance work in Canada?",
       "url": "https://www.allstate.com/resources/car-insurance/car-insurance-canada",
       "finding": "Most U.S. car insurance policies may follow a driver to Canada for short trips, but a specific Allstate contract and optional coverages need confirmation.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer country guidance",
       "liveMonitorAvailable": false,
       "documentEdition": "Published July 2026"
@@ -378,8 +381,8 @@
       "title": "Mexico auto insurance for tourists",
       "url": "https://www.allstate.com/auto-insurance/mexico-car-insurance-for-tourists",
       "finding": "Allstate says domestic policies are unlikely to cover Mexico and Mexican-issued insurance is needed; Allstate facilitates tourist products.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer destination guidance",
       "liveMonitorAvailable": false
     },
@@ -389,8 +392,8 @@
       "title": "Driving to Mexico",
       "url": "https://www.statefarm.com/simple-insights/auto-and-vehicles/driving-to-mexico",
       "finding": "State Farm advises Mexican-issued liability for drives beyond border-area exceptions. This does not verify any issued State Farm personal policy.",
-      "checkedOn": "2026-11-01",
-      "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer or government page read again on 31 December 2026; the finding still matches the text",
       "recordType": "Insurer educational page",
       "liveMonitorAvailable": false
     },
@@ -403,6 +406,98 @@
       "checkedOn": "2026-11-01",
       "reviewType": "Insurer primary publication inspected for this research release; not individual policy verification",
       "recordType": "Insurer educational page",
+      "liveMonitorAvailable": false
+    },
+    "direct-line-levels": {
+      "id": "direct-line-levels",
+      "publisher": "Direct Line",
+      "title": "Car insurance cover levels and FAQs",
+      "url": "https://www.directline.com/car-cover",
+      "finding": "Silver, Gold and Platinum have replaced the names Essentials, Comprehensive and Comprehensive Plus for policies bought direct. Policies bought through a comparison site are called Essentials Online, Standard Online and Premium Online.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer page read on 31 December 2026",
+      "recordType": "Insurer product overview",
+      "liveMonitorAvailable": false
+    },
+    "churchill-pdf": {
+      "id": "churchill-pdf",
+      "publisher": "Churchill",
+      "title": "Churchill car insurance policy booklet, “Where you can drive”",
+      "url": "https://assets.churchill.com/motor-docs/policy-booklet-1226.pdf",
+      "finding": "Pages 32–33. Gold and Platinum: same cover in the listed European countries for up to 90 days in every insured period. Third party, fire and theft: only with the paid Foreign Use Extension. Republic of Ireland: same cover as in the UK.",
+      "documentEdition": "Churchill policy booklet 12/2026 (B4C CH M PB 1226)",
+      "pdfPages": "32-33",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Policy booklet read on 31 December 2026",
+      "recordType": "Insurer PDF policy booklet",
+      "liveMonitorAvailable": false
+    },
+    "churchill-pdf-2025": {
+      "id": "churchill-pdf-2025",
+      "publisher": "Churchill",
+      "title": "Churchill car insurance policy booklet, previous edition",
+      "url": "https://assets.churchill.com/motor-docs/policy-booklet-1225.pdf",
+      "finding": "Page 32. In the previous edition only Comprehensive Plus included 90 days; Comprehensive and Essentials needed the paid Foreign Use Extension.",
+      "documentEdition": "Churchill policy booklet 12/2025",
+      "pdfPages": "32-33",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Policy booklet read on 31 December 2026",
+      "recordType": "Insurer PDF policy booklet",
+      "liveMonitorAvailable": false
+    },
+    "hastings": {
+      "id": "hastings",
+      "publisher": "Hastings Direct",
+      "title": "Car insurance cover levels",
+      "url": "https://www.hastingsdirect.com/car-insurance/",
+      "finding": "Hastings Essential, Direct and Premier each list cover to drive in the EU for up to 90 days at a time. The page does not say whether the cover equals the UK cover.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer page read on 31 December 2026",
+      "recordType": "Insurer product overview",
+      "liveMonitorAvailable": false
+    },
+    "rac": {
+      "id": "rac",
+      "publisher": "RAC",
+      "title": "RAC Car Insurance",
+      "url": "https://www.rac.co.uk/insurance/car-insurance",
+      "finding": "RAC Car Insurance extends its standard coverage to Europe for up to 60 days (“60-day EU cover”). The page does not say how the days are counted.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer page read on 31 December 2026",
+      "recordType": "Insurer product overview",
+      "liveMonitorAvailable": false
+    },
+    "marshmallow": {
+      "id": "marshmallow",
+      "publisher": "Marshmallow",
+      "title": "Car insurance plans compared",
+      "url": "https://www.marshmallow.com/car-insurance",
+      "finding": "Cover to drive in Europe: Lightest 60 days, Essential 90, Original 100, Plus 120. The page does not say how the days are counted or whether the cover equals the UK cover.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Insurer page read on 31 December 2026",
+      "recordType": "Insurer product overview",
+      "liveMonitorAvailable": false
+    },
+    "uk-fcdo-spain": {
+      "id": "uk-fcdo-spain",
+      "publisher": "GOV.UK",
+      "title": "Foreign travel advice: Spain, safety and security (road travel)",
+      "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+      "finding": "Carry your UK insurance certificate and check that your insurance covers Spain and for how long; the certificate is generally only valid for a stay of less than 3 months. Low emission zones apply in some cities.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Government page read on 31 December 2026",
+      "recordType": "Government / statutory guidance",
+      "liveMonitorAvailable": false
+    },
+    "uk-fcdo-france": {
+      "id": "uk-fcdo-france",
+      "publisher": "GOV.UK",
+      "title": "Foreign travel advice: France, safety and security (road travel)",
+      "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+      "finding": "Winter tyres or chains are required in certain mountain regions from 1 November to 31 March. Central Paris, Lyon and Grenoble require a pollution sticker on weekdays from 8am to 8pm.",
+      "checkedOn": "2026-12-31",
+      "reviewType": "Government page read on 31 December 2026",
+      "recordType": "Government / statutory guidance",
       "liveMonitorAvailable": false
     }
   },
@@ -1237,36 +1332,37 @@
       "id": "direct-line",
       "name": "Direct Line",
       "market": "uk",
-      "intro": "Comprehensive Plus has automatic 90-day Foreign Use; other policies require the extension.",
+      "intro": "Platinum includes 90 days of foreign use. Gold, Silver and third party, fire and theft need the paid Foreign Use Extension.",
       "sourceIds": [
+        "direct-line-pdf",
         "direct-line",
-        "direct-line-pdf"
+        "direct-line-levels"
       ],
       "tiers": [
         {
           "id": "comp-plus",
-          "name": "Comprehensive Plus (automatic Foreign Use)",
+          "name": "Platinum (was Comprehensive Plus)",
           "level": "same",
           "annual": 90,
-          "note": "Automatic 90-day Foreign Use extension subject to schedule and policy edition."
+          "note": "90 days are included in every insured period; your car insurance details show the actual number. Courtesy and hire cars are not covered abroad."
         },
         {
           "id": "comp-ext",
-          "name": "Comprehensive + confirmed Foreign Use extension",
+          "name": "Gold or Silver with Foreign Use Extension",
           "level": "same",
-          "note": "Choose only if Foreign Use Extension is present on your issued schedule; the approved number of days is individual."
+          "note": "Choose this only if the Foreign Use Extension is on your car insurance details. Gold was called Comprehensive and Silver was called Essentials."
         },
         {
           "id": "comp-no",
-          "name": "Comprehensive (no Foreign Use extension)",
+          "name": "Gold without extension (was Comprehensive)",
           "level": "minimum",
-          "note": "UK legal minimum applies in specified countries; own-car damage cover does not automatically follow."
+          "note": "You can buy the Foreign Use Extension, but it must be added before the trip starts."
         },
         {
           "id": "ess-no",
-          "name": "Essentials / TPFT (no Foreign Use extension)",
+          "name": "Silver or TPFT without extension (Silver was Essentials)",
           "level": "minimum",
-          "note": "Territorial cover in Ireland differs from Europe; read issued schedule."
+          "note": "You can buy the Foreign Use Extension, but it must be added before the trip starts."
         }
       ],
       "verifiedDestinations": [
@@ -1305,8 +1401,7 @@
         "se",
         "si",
         "sk",
-        "gi",
-        "ie"
+        "gi"
       ],
       "irelandYearExempt": true
     },
@@ -1314,28 +1409,44 @@
       "id": "churchill",
       "name": "Churchill",
       "market": "uk",
-      "intro": "Comprehensive Plus includes automatic foreign use. Ordinary comprehensive requires a confirmed extension.",
+      "intro": "Gold and Platinum in the December 2026 booklet include 90 days of European cover. Older Comprehensive policies needed an extension.",
       "sourceIds": [
-        "churchill"
+        "churchill-pdf",
+        "churchill",
+        "churchill-pdf-2025"
       ],
       "tiers": [
         {
           "id": "comp-plus",
-          "name": "Comprehensive Plus (automatic Foreign Use)",
+          "name": "Platinum / Comprehensive Plus",
           "level": "same",
-          "note": "90-day automatic foreign use stated on product overview; counting basis is not established by this page. Check the issued booklet.",
-          "unspecified": 90
+          "annual": 90,
+          "note": "90 days are included in every insured period; your car insurance details show the actual number. Courtesy and hire cars are not covered abroad."
+        },
+        {
+          "id": "gold",
+          "name": "Gold (December 2026 booklet)",
+          "level": "same",
+          "annual": 90,
+          "note": "Check the edition of your booklet: 90 days for Gold are in edition B4C CH M PB 1226. The December 2025 edition did not include them for Comprehensive."
         },
         {
           "id": "comp-ext",
-          "name": "Comprehensive + arranged foreign-use extension",
+          "name": "Comprehensive or Essentials with extension (2025 booklet)",
           "level": "same",
-          "note": "Only select when the extension has been arranged and is shown on your issued documents."
+          "note": "Choose this only if the Foreign Use Extension is on your car insurance details."
         },
         {
           "id": "comp-no",
-          "name": "Comprehensive (without extension)",
-          "level": "minimum"
+          "name": "Comprehensive or Essentials without extension (2025 booklet)",
+          "level": "minimum",
+          "note": "You can buy the Foreign Use Extension, but it must be added before the trip starts."
+        },
+        {
+          "id": "tpft",
+          "name": "Third party, fire & theft without extension",
+          "level": "minimum",
+          "note": "You can buy the Foreign Use Extension, but it must be added before the trip starts."
         }
       ],
       "verifiedDestinations": [
@@ -1374,8 +1485,9 @@
         "se",
         "si",
         "sk",
-        "ie"
-      ]
+        "gi"
+      ],
+      "irelandYearExempt": true
     },
     {
       "id": "tesco",
@@ -1480,7 +1592,6 @@
         "lt",
         "lu",
         "lv",
-        "me",
         "mt",
         "nl",
         "no",
@@ -1490,23 +1601,182 @@
         "rs",
         "se",
         "si",
-        "sk",
-        "ie"
+        "sk"
       ]
     },
     {
       "id": "hastings",
       "name": "Hastings Direct",
       "market": "uk",
-      "intro": "A current first-party tier-by-tier source has not been verified in this release.",
+      "intro": "Hastings Essential, Direct and Premier list EU cover for up to 90 days at a time; the level of cover is not stated on that page.",
       "sourceIds": [
-        "uk-government"
+        "hastings"
       ],
       "tiers": [
         {
-          "id": "unverified",
-          "name": "Exact tier not independently verified",
-          "level": "unknown"
+          "id": "essential",
+          "name": "Hastings Essential",
+          "level": "unknown",
+          "perTrip": 90,
+          "note": "“At a time” is read here as per trip. Ask Hastings Direct whether damage to your own car is covered abroad."
+        },
+        {
+          "id": "direct",
+          "name": "Hastings Direct",
+          "level": "unknown",
+          "perTrip": 90,
+          "note": "“At a time” is read here as per trip. Ask Hastings Direct whether damage to your own car is covered abroad."
+        },
+        {
+          "id": "premier",
+          "name": "Hastings Premier",
+          "level": "unknown",
+          "perTrip": 90,
+          "note": "“At a time” is read here as per trip. Ask Hastings Direct whether damage to your own car is covered abroad."
+        }
+      ],
+      "verifiedDestinations": [
+        "at",
+        "be",
+        "bg",
+        "hr",
+        "cy",
+        "cz",
+        "dk",
+        "ee",
+        "fi",
+        "fr",
+        "de",
+        "gr",
+        "hu",
+        "ie",
+        "it",
+        "lv",
+        "lt",
+        "lu",
+        "mt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "si",
+        "es",
+        "se"
+      ]
+    },
+    {
+      "id": "rac",
+      "name": "RAC",
+      "market": "uk",
+      "intro": "RAC Car Insurance extends its standard coverage to Europe for up to 60 days; the counting rule is not published on that page.",
+      "sourceIds": [
+        "rac"
+      ],
+      "verifiedDestinations": [
+        "at",
+        "be",
+        "bg",
+        "hr",
+        "cy",
+        "cz",
+        "dk",
+        "ee",
+        "fi",
+        "fr",
+        "de",
+        "gr",
+        "hu",
+        "ie",
+        "it",
+        "lv",
+        "lt",
+        "lu",
+        "mt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "si",
+        "es",
+        "se"
+      ],
+      "tiers": [
+        {
+          "id": "car",
+          "name": "RAC Car Insurance",
+          "level": "same",
+          "unspecified": 60,
+          "note": "The page does not say whether the 60 days are per trip or per policy year. RAC works with several insurers, so check the booklet you were given."
+        }
+      ]
+    },
+    {
+      "id": "marshmallow",
+      "name": "Marshmallow",
+      "market": "uk",
+      "intro": "Lightest 60, Essential 90, Original 100 and Plus 120 days in Europe; level and counting are not stated on that page.",
+      "sourceIds": [
+        "marshmallow"
+      ],
+      "verifiedDestinations": [
+        "at",
+        "be",
+        "bg",
+        "hr",
+        "cy",
+        "cz",
+        "dk",
+        "ee",
+        "fi",
+        "fr",
+        "de",
+        "gr",
+        "hu",
+        "ie",
+        "it",
+        "lv",
+        "lt",
+        "lu",
+        "mt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "si",
+        "es",
+        "se"
+      ],
+      "tiers": [
+        {
+          "id": "lightest",
+          "name": "Lightest",
+          "level": "unknown",
+          "unspecified": 60,
+          "note": "The page names the number of days only. Ask Marshmallow how they are counted and whether damage to your own car is covered."
+        },
+        {
+          "id": "essential",
+          "name": "Essential",
+          "level": "unknown",
+          "unspecified": 90,
+          "note": "The page names the number of days only. Ask Marshmallow how they are counted and whether damage to your own car is covered."
+        },
+        {
+          "id": "original",
+          "name": "Original",
+          "level": "unknown",
+          "unspecified": 100,
+          "note": "The page names the number of days only. Ask Marshmallow how they are counted and whether damage to your own car is covered."
+        },
+        {
+          "id": "plus",
+          "name": "Plus",
+          "level": "unknown",
+          "unspecified": 120,
+          "note": "The page names the number of days only. Ask Marshmallow how they are counted and whether damage to your own car is covered."
         }
       ]
     },
@@ -2048,6 +2318,11 @@
   ],
   "release": "v7.0.0: evidence-first comparison with tier-country facts, real insurer source links and policy-year guardrails",
   "changeLog": [
+    {
+      "date": "2026-12-31",
+      "type": "Insurer terms",
+      "description": "Direct Line: new cover names (Silver, Gold, Platinum) and the 12/2026 booklet. Churchill: Gold and Platinum now both include 90 days, and the Republic of Ireland has the same cover as the UK. Hastings Direct, RAC and Marshmallow added with the day limits they publish. esure: Montenegro removed, because it is not in esure's country list. A trip longer than the whole allowance is now shown as over the limit even when earlier days are unknown. 20 other source pages and booklets were read again."
+    },
     {
       "date": "2026-11-01",
       "type": "Research dataset update",

@@ -2,10 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { Compass } from "lucide-react";
 import { data } from "@/lib/atlas";
 import { datasetStats } from "@/lib/evidence";
+import { CoverTable } from "./CoverTable";
 
 const NAV = [
   { to: "/", label: "Checker" },
   { to: "/atlas", label: "Atlas" },
+  { to: "/compare", label: "Compare days" },
   { to: "/cover", label: "Insurer pages" },
   { to: "/guides", label: "Guides" },
   { to: "/methodology", label: "Methodology" },
@@ -22,7 +24,7 @@ export function Header() {
         </Link>
         <nav aria-label="Main navigation" className="flex max-w-full gap-1 overflow-x-auto text-sm">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="whitespace-nowrap rounded-full px-3 py-1.5 text-muted-foreground transition hover:text-foreground" activeProps={{ className: "bg-secondary text-foreground" }}>{n.label}</Link>
+            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-muted-foreground transition hover:text-foreground" activeProps={{ className: "bg-secondary text-foreground" }}>{n.label}</Link>
           ))}
         </nav>
       </div>
@@ -38,12 +40,13 @@ export function Footer() {
           <p className="font-display text-lg">BorderCover Atlas</p>
           <p className="mt-2 text-muted-foreground">An independent, source-backed research tool for driving your own car abroad. We don't sell, quote or bind insurance.</p>
         </div>
-        <div className="flex flex-col gap-2 text-muted-foreground">
+        <div className="footer-links flex flex-col items-start gap-2 text-muted-foreground">
           <Link to="/change-log" className="hover:text-foreground">Change log</Link>
           <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
           <Link to="/terms" className="hover:text-foreground">Terms</Link>
+          <a href="https://borderwise.online/" className="hover:text-foreground">Driving a rental car? See Borderwise</a>
         </div>
-        <div className="text-xs leading-relaxed text-muted-foreground">Imported research snapshot {data.checkedOn}<br />{datasetStats.sources} source records · {datasetStats.namedProfiles} named market profiles<br />{datasetStats.fallbackProfiles} generic fallback profiles · {datasetStats.plans} plans<br /><Link to="/review" className="underline">Editorial review</Link> · Ownership and reviewer details pending.</div>
+        <div className="text-xs leading-relaxed text-muted-foreground">Research last updated {data.checkedOn}<br />{datasetStats.sources} source records · {datasetStats.namedProfiles} named market profiles<br />{datasetStats.fallbackProfiles} general entries for other insurers · {datasetStats.plans} plans<br /><Link to="/review" className="underline">Editorial review</Link> · Ownership and reviewer details pending.</div>
       </div>
     </footer>
   );
@@ -65,6 +68,7 @@ export function DocBody({ blocks }: { blocks: { t: string; x: string }[] }) {
       {blocks.map((b, i) =>
         b.t === "h2" ? <h2 key={i} className="pt-6 text-2xl md:text-3xl">{b.x}</h2>
         : b.t === "h3" ? <h3 key={i} className="pt-3 text-xl">{b.x}</h3>
+        : b.t === "table" ? <CoverTable key={i} market={b.x.split("/")[0] ?? "uk"} dest={b.x.split("/")[1] ?? "fr"} caption="Published terms for a 14-day trip. Your own policy has the final word." />
         : b.t === "li" ? <p key={i} className="border-l-2 border-primary/50 pl-4 text-muted-foreground">{b.x}</p>
         : <p key={i} className={i === 0 ? "text-xl text-foreground" : "text-muted-foreground"}>{b.x}</p>,
       )}

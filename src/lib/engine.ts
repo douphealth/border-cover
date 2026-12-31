@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { claimEvidence, RELEASE_ID } from './provenance';
 /**
- * BorderCover Atlas evidence comparison engine v2.0.
+ * BorderCover Atlas evidence comparison engine v2.3.
  * Pure functions: accepts the published evidence dataset and a user's selected scenario.
  * Does not assert approval of an individual claim or validate any current policy schedule.
  */
@@ -59,14 +59,19 @@ export function evaluate(input, data){
  } else if(!named){
   reason='Insurer-specific terms not researched. Official country guidance does not establish your insurer’s cover, exclusions or allowance.';
  } else if(market.id==='uk'){
-  if(dest.code==='ie' && ['direct-line','tesco'].includes(insurer.id)){
-   // Direct Line current policy booklet p35; Tesco's current published Ireland exception.
+  if(dest.code==='ie' && ['direct-line','churchill','tesco'].includes(insurer.id)){
+   // Direct Line booklet 12/2026 p35, Churchill booklet 12/2026 p32, Tesco's published Ireland exception.
    basis='insurer';level='same';status='confirmed';annual=null;
    perTrip=insurer.id==='tesco'?90:null;
    reason=insurer.id==='tesco'
      ? 'Tesco publishes the cover shown on your policy schedule in the Republic of Ireland for a stay no longer than 90 consecutive days. The EU policy-year allowance is a separate rule.'
-     : 'Direct Line policy booklet (12/2025, p35) states that use in the Republic of Ireland receives the same cover as the domestic territorial limits, with specific ancillary exclusions.';
-   extra.push('The Republic of Ireland is not Northern Ireland. Check courtesy-car and legal-expenses exclusions and your issued wording.');
+     : `${insurer.name} policy booklet (12/2026, p${insurer.id==='churchill'?32:35}) gives the same cover in the Republic of Ireland as within the UK territorial limits, whichever cover level you have. Some extras are excluded.`;
+   extra.push('Courtesy and hire cars, and some legal cover, are excluded in the Republic of Ireland. Check your issued wording.');
+  } else if(published && named && tier.level==='unknown'){
+   // The insurer publishes a number of days but not the level of cover: the statutory minimum is the only established part.
+   level='minimum'; status='needs-check'; basis='government'; sourceIds.push('uk-government');
+   perTrip=tier.perTrip ?? null; unspecified=tier.unspecified ?? null; note=tier.note ?? '';
+   reason=`${insurer.name} publishes cover to drive in ${dest.name} for up to ${perTrip ?? unspecified} days${perTrip ? ' at a time' : ''}, but the page does not say whether damage to your own car is included. The legal minimum third-party cover applies in any case.`;
   } else if(published && named){
    level=tier.level;
    status=(level==='same' ? 'confirmed' : 'minimum');
@@ -81,7 +86,8 @@ export function evaluate(input, data){
    }
   } else if(ukStatutory){
    level='minimum'; status='minimum'; basis='government'; sourceIds.push('uk-government');
-   reason= named ? `UK rules provide minimum third-party cover for ${dest.name}, but we cannot verify this insurer’s enhanced protection for this destination.` : `GOV.UK confirms that active UK car insurance provides the legal minimum third-party cover for ${dest.name}. Any extended protection and day cap require your insurer’s wording.`;
+   if(dest.code==='me'){ sourceIds.pop(); sourceIds.push('uk-mib'); } // GOV.UK lists Montenegro for Green Cards only; the MIB states the minimum cover.
+   reason= named ? `UK insurance gives the legal minimum third-party cover in ${dest.name}, but ${insurer.name} does not name it in the country list we read, so cover for your own car is not verified there.` : `GOV.UK confirms that active UK car insurance provides the legal minimum third-party cover for ${dest.name}. Any extended protection and day cap require your insurer’s wording.`;
    extra.push('The statutory minimum is not the same as comprehensive own-car protection.');
   } else {
    reason=`No verified insurer-specific promise was found for ${insurer.name} in ${dest.name}. Do not rely on your domestic policy without written confirmation.`;
@@ -168,6 +174,7 @@ export function evaluate(input, data){
   }
  }
  const exceeding=[];
+ if(annual!==null && !usedKnown && days>annual) exceeding.push(`Your ${days}-day trip is longer than the whole ${annual}-day policy-year allowance, even if you have used none of it yet.`);
  if(annual!==null && usedKnown && days+used>annual) exceeding.push(`Your ${days}-day trip plus ${used} previously used foreign-use days exceeds the ${annual}-day policy-year allowance.`);
  if(perTrip!==null && days>perTrip) exceeding.push(`Your ${days}-day trip exceeds the ${perTrip}-day per-trip allowance.`);
  if(unspecified!==null && days>unspecified) exceeding.push(`Your ${days}-day trip exceeds the insurer’s published ${unspecified}-day figure. The overview does not clarify whether it is per trip or per policy year.`);
@@ -178,7 +185,7 @@ export function evaluate(input, data){
  // determine whether this specific trip fits the published allowance.
  if(unspecified!==null && status==='confirmed'){
   status='needs-check';
-  extra.push(`The ${unspecified}-day overseas allowance does not clearly state whether it resets per trip or per policy year. Obtain confirmation for your dates.`);
+  extra.push(`The page does not say whether the ${unspecified} days are per trip or per policy year. Ask before you rely on them.`);
  }
  // An arranged extension is not a measured allowance without the insurer's approval document.
  if(market.id==='uk' && ((insurer.id==='direct-line' && tier.id==='comp-ext') || (insurer.id==='churchill' && tier.id==='comp-ext')) && status==='confirmed' && dest.code!=='ie'){
@@ -186,7 +193,7 @@ export function evaluate(input, data){
   reason=`${insurer.name} describes an arranged foreign-use extension, but no trip-specific approval, duration or conditions have been supplied. Confirm your own extension certificate or endorsement in writing.`;
   extra.push('The foreign-use extension is only relevant if the insurer has approved it for your own policy and travel dates.');
  }
- if(annual!==null && !usedKnown && level==='same' && status==='confirmed'){
+ if(annual!==null && !usedKnown && !exceeded && level==='same' && status==='confirmed'){
   status='needs-check';
   reason=`${insurer.name} publishes up to ${annual} days of extended foreign-use cover per policy year for ${tier.name}. How many days have already been used is unknown, so we cannot tell whether this trip fits the allowance. Check your policy-year total before relying on enhanced cover.`;
   extra.push('Your insurer can confirm the remaining annual allowance and whether an extension is available.');
@@ -195,8 +202,11 @@ export function evaluate(input, data){
  if(exceeded){
   reason=exceeding.join(' ') + ' The enhanced-cover outcome no longer applies without an approved extension.';
   if(market.id==='uk' && ukStatutory && tier.level==='same'){
-   level='minimum';status='limited';sourceIds.push('uk-government');
+   level='minimum';status='limited';sourceIds.push(dest.code==='me' ? 'uk-mib' : 'uk-government');
    extra.push('UK statutory third-party cover is the baseline, but you must confirm continued legal cover with the insurer before exceeding the published allowance.');
+  } else if(market.id==='uk' && ukStatutory){
+   // Days are published but the level is not: the statutory minimum stays the only established part.
+   level='minimum';status='needs-check';
   } else if(market.id==='ie' && insurer.id==='allianz-ie' && dest.region==='eu'){
    level='minimum';status='limited';
    extra.push('Allianz Ireland wording provides an EU legal-minimum baseline; confirm any further limitations directly.');
@@ -241,7 +251,7 @@ export function evaluate(input, data){
  const unavailable=!named ? 'not-researched' : basis==='insurer-general' ? 'insufficient-evidence' : 'confirmation-required';
  const benefits={
   liability:{state:level==='same'||level==='minimum'||level==='liability' ? 'published' : level==='excluded' && excludedBenefit==='liability' ? 'explicit-exclusion' : unavailable, detail:level==='minimum' ? 'Legal-minimum baseline only; confirm continued validity and applicable limits.' : level==='same'||level==='liability' ? 'Published liability protection; your active policy and limits still apply.' : 'Destination-valid liability must be confirmed separately.'},
-  ownCar:{state:!named ? 'not-researched' : level==='same' ? 'published' : level==='minimum' || (level==='excluded' && excludedBenefit==='ownCar') ? 'explicit-exclusion' : 'confirmation-required',detail:level==='same' ? 'Equivalent to the cover you actually purchased, subject to exclusions and overseas allowance.' : level==='minimum' ? 'Own-car damage and theft are not part of the identified legal-minimum benefit.' : 'Own-car damage and theft are not verified for this journey.'},
+  ownCar:{state:!named ? 'not-researched' : level==='same' ? 'published' : (level==='minimum' && basis!=='government') || (level==='excluded' && excludedBenefit==='ownCar') ? 'explicit-exclusion' : 'confirmation-required',detail:level==='same' ? 'Equivalent to the cover you actually purchased, subject to exclusions and overseas allowance.' : level==='minimum' && basis==='government' ? 'The legal minimum does not pay for your own car. Whether your insurer adds that cover here is not verified.' : level==='minimum' ? 'Own-car damage and theft are not part of the identified legal-minimum benefit.' : 'Own-car damage and theft are not verified for this journey.'},
   breakdown:{state:'not-researched',detail:'Breakdown, recovery, courtesy car and legal costs are not established by motor cover. Check the separate assistance wording.'},
   documents:{state:green.kind==='check'||green.kind==='may'||green.kind==='na' ? 'confirmation-required' : 'published',detail:green.title+' — '+green.detail},
   notification:{state:insurer.preTravelNotice ? 'published' : 'not-researched',detail:insurer.preTravelNotice || 'Pre-travel notification and approval requirements have not been established. Ask your insurer.'}
@@ -255,7 +265,7 @@ export function evaluate(input, data){
  const officialGuidance=!named && market.id==='uk' && ukStatutory ? {sourceIds:['uk-government'],detail:'GOV.UK describes a legal-minimum baseline for active UK motor insurance in this country. It does not verify an unlisted insurer, enhanced cover or your personal policy.'} : null;
  return {
   releaseId:RELEASE_ID,researchState,claims,officialGuidance,
-  status, level, label, reason, note, extra, insurer, tier, dest, market,
+  status, level, label, reason, note, basis, extra, insurer, tier, dest, market,
   days,used,usedKnown,annual,perTrip,unspecified,remaining,remainingAfterTrip,benefits,crossesRenewal:dates.crossesRenewal,exceeded,limitText:limits.join(' · '),
   green,sourceIds:[...new Set(sourceIds)],actionList,checkedOn:data.checkedOn,
   confidence:basis==='insurer' ? 'General insurer wording · not your certificate' : basis==='government' ? 'Government legal-minimum rule · not your certificate' : 'Insurer-specific evidence unavailable',

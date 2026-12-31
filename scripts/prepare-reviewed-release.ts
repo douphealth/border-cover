@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { evidenceSchema, observationState, validatePolicyReferences } from "../src/lib/provenance";
+import { evidenceSchema, validatePolicyReferences } from "../src/lib/evidence-schema";
+import { observationState } from "../src/lib/provenance";
 
 // Local reviewed-release preparation only. It never publishes or mutates Cloud.
 const input = process.argv[2];

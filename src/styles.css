@@ -4,9 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* System fonts scaled to the width of the web fonts, so the text does not jump when those arrive. */
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 101%; ascent-override: 106%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback"; src: local("Georgia"); size-adjust: 85.4%; ascent-override: 115%; descent-override: 30%; line-gap-override: 0%; }
+
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --font-sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -96,7 +100,7 @@
   --gradient-brass: var(--primary);
   --gradient-glow: none;
   --shadow-float: 0 4px 20px -12px oklch(0.25 0.035 250 / 20%);
-  --font-display: "Manrope", system-ui, sans-serif;
+  --font-display: "Manrope", "Manrope Fallback", system-ui, sans-serif;
   --hero-foreground: oklch(0.99 0.003 170);
   --hero-muted: oklch(0.91 0.009 170);
   --hero-accent: oklch(0.88 0.065 165);
@@ -160,12 +164,46 @@
 .result-summary { border-top: 4px solid var(--primary); }
 .google-signin { background: #fff; border-color: #747775; color: #1f1f1f; }
 .evidence-detail[open] > summary { color: var(--primary); }
-.trip-summary { position: sticky; top: 106px; z-index: 30; }
+/* Height of the sticky header: two rows on narrow screens, one row on wide ones. */
+:root { --header-h: 117px; }
+@media (min-width: 900px) { :root { --header-h: 69px; } }
+.trip-summary { position: sticky; top: var(--header-h); z-index: 30; }
+#trip-steps, #check { scroll-margin-top: calc(var(--header-h) + 12px); }
+.chip { display: inline-flex; min-height: 40px; align-items: center; gap: 6px; border-radius: 9999px; padding: 8px 16px; }
+/* Fingers need bigger targets than a mouse. */
+@media (pointer: coarse), (max-width: 899px) {
+  header nav a, .footer-links a, .chip, .touch-row, main button, main select,
+  main input:not([type="checkbox"]):not([type="range"]) { min-height: 44px; }
+  main button { min-width: 44px; }
+  main input[type="range"] { min-height: 32px; }
+  main input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
+  main summary { min-height: 44px; align-content: center; }
+  .footer-links a { display: inline-flex; align-items: center; }
+}
+/* Comparison tables: one group per insurer, small cards on a phone. */
+.cover-table thead th { padding: 14px 16px 10px; }
+.cover-table tbody th, .cover-table tbody td { padding: 8px 16px; vertical-align: top; }
+.cover-table tbody tr:first-child > * { padding-top: 14px; }
+.cover-table tbody tr:last-child > td, .cover-table tbody th { padding-bottom: 14px; }
+.cover-table .cover-source { display: block; margin-top: 2px; white-space: nowrap; }
+@media (max-width: 767px) {
+  .cover-table table, .cover-table tbody, .cover-table tr, .cover-table caption { display: block; }
+  .cover-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cover-table caption { padding-bottom: 14px; }
+  .cover-table tbody { padding: 8px 16px 14px; }
+  .cover-table tbody th { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; padding: 0 !important; }
+  .cover-table tbody td { display: inline; padding: 0 !important; }
+  .cover-table .cover-source { display: inline-flex; min-height: 44px; margin: 0; align-items: center; }
+  .cover-table .cover-plan { display: block; padding-top: 6px !important; color: var(--muted-foreground); }
+  .cover-table .cover-plan ~ td + td::before { content: " · "; color: var(--muted-foreground); }
+  .cover-table .cover-ireland::before { content: " · in Ireland: " !important; }
+}
 #research-outcome { scroll-margin-top: 180px; }
+#research-outcome:focus-visible { outline: none; }
 .drive-hero { height: 410px; color: var(--hero-foreground); }
 .drive-hero-image { object-position: center 60%; animation: coastal-drift 24s ease-in-out infinite alternate; }
 .drive-hero-shade { background: var(--hero-shade); }
-.hero-title { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+.hero-title { font-family: "Fraunces", "Fraunces Fallback", Georgia, serif; font-weight: 400; }
 .hero-copy { animation: rise .8s ease-out both; }
 .home-page .hero-primary { background: var(--hero-accent); color: var(--hero-ink); box-shadow: none; transition: transform .2s, background .2s; }
 .home-page .hero-primary:hover { background: var(--hero-foreground); transform: translateY(-2px); }
@@ -187,7 +225,7 @@
 @keyframes road-arrow { 0%, 75%, 100% { transform: translateY(0); } 85% { transform: translateY(3px); } }
 @keyframes route-travel { 0% { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 5px); opacity: 0; } }
 @media (max-width: 639px) {
-  .drive-hero { height: 380px; }
+  .drive-hero { height: 410px; }
   .drive-hero-image { object-position: 58% center; }
   .drive-hero-shade { background: var(--hero-mobile-shade); }
   .hero-copy { padding-top: 24px; padding-bottom: 24px; }
