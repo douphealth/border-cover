@@ -14,7 +14,7 @@ export function AmazonPicks({ title, intro, picks }: { title: string; intro?: st
   return (
     <aside className="mx-auto my-10 w-full max-w-6xl px-5" aria-label="Shopping suggestions">
       <div className="rounded-2xl border border-dashed border-border bg-card p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Shopping · Amazon</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Shopping · Amazon</p>
         <h2 className="mt-1 text-xl font-semibold">{title}</h2>
         {intro && <p className="mt-1 text-sm text-muted-foreground">{intro}</p>}
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -55,12 +55,12 @@ function Index() {
       </div>
     </div>
     <section id="check" className="home-checker mx-auto max-w-7xl px-5 pb-6 pt-8 sm:px-8 sm:pt-10">
-      <div className="checker-heading mb-7 flex flex-wrap items-end justify-between gap-3 border-b pb-5"><div><p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary">Your next journey</p><h2 className="text-2xl font-semibold">A little research. A clearer road ahead.</h2></div><span className="flex items-center gap-2 text-xs text-muted-foreground"><span className="research-dot h-1.5 w-1.5 rounded-full bg-primary" />Personal cover is not confirmed</span></div>
+      <div className="checker-heading mb-7 flex flex-wrap items-end justify-between gap-3 border-b pb-5"><div><p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">Your next journey</p><h2 className="text-2xl font-semibold">A little research. A clearer road ahead.</h2></div><span className="flex items-center gap-2 text-xs text-muted-foreground"><span className="research-dot h-1.5 w-1.5 rounded-full bg-primary" />Personal cover is not confirmed</span></div>
       <Checker />
     </section>
     <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-8">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b pb-5">
-        <div><p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary">Plain-English guides</p><h2 className="text-2xl font-semibold">Know the rules before the border.</h2></div>
+        <div><p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">Plain-English guides</p><h2 className="text-2xl font-semibold">Know the rules before the border.</h2></div>
         <Link to="/guides" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">All {GUIDES.length} guides <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -74,7 +74,7 @@ function Index() {
     </section>
     <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-8">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b pb-5">
-        <div><p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary">{covers.length} research pages</p><h2 className="text-2xl font-semibold">Your insurer. Your destination.</h2></div>
+        <div><p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">{covers.length} research pages</p><h2 className="text-2xl font-semibold">Your insurer. Your destination.</h2></div>
         <Link to="/cover" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">Browse every pairing <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -84,7 +84,7 @@ function Index() {
             <p className="mt-1 text-xs text-muted-foreground">{list.length} insurer {list.length === 1 ? "page" : "pages"}, each linked to the published wording</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {list.map((c) => (
-                <li key={c.slug}><Link to="/cover/$slug" params={{ slug: c.slug }} className="touch-row inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-primary">{insurerName(c)}<span className="font-mono text-[10px] uppercase opacity-60">{c.market}</span></Link></li>
+                <li key={c.slug}><Link to="/cover/$slug" params={{ slug: c.slug }} className="touch-row inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-primary">{insurerName(c)}<span className="font-mono text-xs uppercase opacity-85">{c.market}</span></Link></li>
               ))}
             </ul>
           </div>

@@ -50,7 +50,13 @@ function ComparePage() {
           <CoverTable
             market="uk"
             dest="fr"
-            caption={`France as the example for the EU. The Republic of Ireland has its own column, because several insurers treat it as home. Research of ${data.checkedOn}.`}
+            caption={
+              <>
+                France as the example for the EU. The Republic of Ireland has its own column,
+                because several insurers treat it as home. Research of{" "}
+                <span className="whitespace-nowrap">{data.checkedOn}.</span>
+              </>
+            }
           />
           <p className="mt-3 text-sm text-muted-foreground">
             Country lists differ. Switzerland, Norway or Serbia can be covered by one insurer and
@@ -66,7 +72,12 @@ function ComparePage() {
           <CoverTable
             market="ie"
             dest="fr"
-            caption={`France as the example for the EU. Trips to the United Kingdom are not counted in these days. Research of ${data.checkedOn}.`}
+            caption={
+              <>
+                France as the example for the EU. Trips to the United Kingdom are not counted in
+                these days. Research of <span className="whitespace-nowrap">{data.checkedOn}.</span>
+              </>
+            }
           />
         </section>
         <section className="max-w-3xl">
@@ -89,7 +100,7 @@ function ComparePage() {
             <Link
               to="/guides/$slug"
               params={{ slug: "uk-car-insurance-in-spain" }}
-              className="font-semibold text-primary underline underline-offset-4"
+              className="inline-block py-1 font-semibold text-primary underline underline-offset-4"
             >
               Planning a winter in Spain? Count the days first
             </Link>
