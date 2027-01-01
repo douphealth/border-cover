@@ -82,7 +82,7 @@ export function CoverTable({
 }: {
   market: string;
   dest: string;
-  caption: string;
+  caption: React.ReactNode;
 }) {
   const rows = coverRows(market, dest);
   const ireland = rows.some((r) => r.ireland);

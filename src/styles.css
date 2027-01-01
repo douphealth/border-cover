@@ -180,6 +180,16 @@
   main summary { min-height: 44px; align-content: center; }
   .footer-links a { display: inline-flex; align-items: center; }
 }
+/* Smaller links: 24px at least. In the base layer, so every bigger size set elsewhere wins. */
+@layer base {
+  @media (pointer: coarse), (max-width: 899px) {
+    main a.inline-flex { min-width: 24px; min-height: 24px; }
+  }
+}
+/* Small print on phones: notes and source lines 14px; labels, badges, small buttons and summary rows keep 12px. */
+@media (max-width: 639px) {
+  .text-xs:not(.uppercase, .border, .rounded-full, button, summary *, .font-mono:not(p)) { font-size: 0.875rem; text-wrap: pretty; }
+}
 /* Comparison tables: one group per insurer, small cards on a phone. */
 .cover-table thead th { padding: 14px 16px 10px; }
 .cover-table tbody th, .cover-table tbody td { padding: 8px 16px; vertical-align: top; }
@@ -229,7 +239,7 @@
   .drive-hero-image { object-position: 58% center; }
   .drive-hero-shade { background: var(--hero-mobile-shade); }
   .hero-copy { padding-top: 24px; padding-bottom: 24px; }
-  .hero-copy > p:first-child { font-size: 10px; }
+  .hero-copy > p:first-child { letter-spacing: .06em; }
   .checker-heading h2 { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {

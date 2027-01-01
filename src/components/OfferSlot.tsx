@@ -13,7 +13,7 @@ export function OfferSlot({ id, itemKey, context }: { id: OfferSlotId; itemKey?:
     <aside className="mx-auto my-10 w-full max-w-6xl px-5" aria-label="Partner offer">
       <div className="rounded-2xl border border-dashed border-border bg-card p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Partner{slot.partner ? ` · ${slot.partner}` : ""}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Partner{slot.partner ? ` · ${slot.partner}` : ""}</p>
           <p className="mt-1 text-lg font-semibold">{fill(slot.heading)}</p>
           <p className="mt-1 text-sm text-muted-foreground">{fill(slot.body)}</p>
         </div>
