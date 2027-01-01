@@ -46,7 +46,7 @@ export function Footer() {
           <Link to="/terms" className="hover:text-foreground">Terms</Link>
           <a href="https://borderwise.online/" className="hover:text-foreground">Driving a rental car? See Borderwise</a>
         </div>
-        <div className="text-xs leading-relaxed text-muted-foreground">Research last updated {data.checkedOn}<br />{datasetStats.sources} source records · {datasetStats.namedProfiles} named market profiles<br />{datasetStats.fallbackProfiles} general entries for other insurers · {datasetStats.plans} plans<br /><Link to="/review" className="underline">Editorial review</Link> · Ownership and reviewer details pending.</div>
+        <div className="text-xs leading-relaxed text-muted-foreground">Research last updated {data.checkedOn}<br />{datasetStats.sources} source records · {datasetStats.namedProfiles} named market profiles<br />{datasetStats.fallbackProfiles} general entries for other insurers · {datasetStats.plans} plans<br />Ownership and reviewer details pending.</div>
       </div>
     </footer>
   );

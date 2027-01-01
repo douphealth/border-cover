@@ -3,7 +3,7 @@ import policies from "@/data/policies.json";
 import evidence from "@/data/evidence.json";
 import { evaluate as rawEvaluate, evaluateRoute } from "@/lib/engine";
 import { evidenceSchema, validatePolicyReferences } from "@/lib/evidence-schema";
-import { canIndependentlyApprove, observationState, publishedResearch } from "@/lib/provenance";
+import { observationState, publishedResearch } from "@/lib/provenance";
 import { defaultScenario, parseOlderScenario, parseScenario, scenarioHash } from "@/lib/scenario";
 import { isIndexEligible } from "@/lib/evidence";
 
@@ -31,8 +31,7 @@ describe("Uncertainty and provenance boundaries", () => {
   it("material conflict is retained even with review attribution", () => { expect(observationState({ ...reviewed, conflicts: ["Different territorial clause"] }, "2026-11-17")).toBe("conflicting"); });
   it("review due today is overdue", () => { expect(observationState(reviewed, "2026-12-01")).toBe("overdue"); });
   it("unavailable source is not current research", () => { expect(observationState({ ...reviewed, availability: "unavailable" }, "2026-11-17")).toBe("unavailable"); });
-  it("self approval is forbidden", () => { expect(canIndependentlyApprove("author", "author", true)).toBe(false); });
-  it("independent approval requires reviewer permission", () => { expect(canIndependentlyApprove("author", "approver", false)).toBe(false); expect(canIndependentlyApprove("author", "approver", true)).toBe(true); });
+  it("self approval does not count", () => { expect(observationState(reviewed, "2026-11-17")).toBe("current"); expect(observationState({ ...reviewed, approvedBy: "author" }, "2026-11-17")).toBe("unreviewed"); });
   it("partial AA allowance evidence cannot qualify a full page for indexing", () => { expect(isIndexEligible("aa", "silver", "fr", "2026-11-17")).toBe(false); });
   it("new share links pin their research release", () => { expect(parseScenario(scenarioHash(defaultScenario))?.releaseId).toBe("atlas-rules-2.3"); });
   it("unversioned old links cannot imply reproducible historical research", () => { const { releaseId, ...legacy } = defaultScenario; expect(parseScenario(`#trip=${encodeURIComponent(JSON.stringify(legacy))}`)).toBeNull(); });

@@ -1,0 +1,11 @@
+# Cloudflare Pages project config. Once committed, this file is the source of truth for the settings below
+# and for bindings; the dashboard then only shows them.
+# Secrets are NOT stored here: `wrangler pages secret put INBOX_KEY --project-name border-cover`.
+name = "border-cover"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-31"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# The owner's private inbox for reports (Worker "site-inbox"). Used by src/lib/inbox.server.ts.
+INBOX_URL = "https://site-inbox.papalexios.workers.dev"

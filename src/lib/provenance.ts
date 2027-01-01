@@ -78,7 +78,3 @@ export function claimEvidence(
       }),
     }));
 }
-
-export function canIndependentlyApprove(author: string, approver: string, permitted: boolean) {
-  return permitted && author.length > 0 && approver.length > 0 && author !== approver;
-}
