@@ -16,7 +16,6 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -25,7 +24,7 @@ import { Route as CoverSlugRouteImport } from './routes/cover.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
-import { Route as ApiPublicJobsSourceCheckRouteImport } from './routes/api/public/jobs/source-check'
+import { Route as ApiPublicReportRouteImport } from './routes/api/public/report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,11 +59,6 @@ const MethodologyRoute = MethodologyRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReviewRoute = ReviewRouteImport.update({
-  id: '/review',
-  path: '/review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -107,12 +101,11 @@ const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   path: '/api/public/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicJobsSourceCheckRoute =
-  ApiPublicJobsSourceCheckRouteImport.update({
-    id: '/api/public/jobs/source-check',
-    path: '/api/public/jobs/source-check',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const ApiPublicReportRoute = ApiPublicReportRouteImport.update({
+  id: '/api/public/report',
+  path: '/api/public/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -122,7 +115,6 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -131,7 +123,7 @@ export interface FileRoutesByFullPath {
   '/cover/': typeof CoverIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
-  '/api/public/jobs/source-check': typeof ApiPublicJobsSourceCheckRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,7 +133,6 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -150,7 +141,7 @@ export interface FileRoutesByTo {
   '/cover': typeof CoverIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
-  '/api/public/jobs/source-check': typeof ApiPublicJobsSourceCheckRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,7 +152,6 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -170,7 +160,7 @@ export interface FileRoutesById {
   '/cover/': typeof CoverIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
-  '/api/public/jobs/source-check': typeof ApiPublicJobsSourceCheckRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -182,7 +172,6 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
-    | '/review'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -191,7 +180,7 @@ export interface FileRouteTypes {
     | '/cover/'
     | '/guides/'
     | '/api/public/health'
-    | '/api/public/jobs/source-check'
+    | '/api/public/report'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -201,7 +190,6 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
-    | '/review'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -210,7 +198,7 @@ export interface FileRouteTypes {
     | '/cover'
     | '/guides'
     | '/api/public/health'
-    | '/api/public/jobs/source-check'
+    | '/api/public/report'
   id:
     | '__root__'
     | '/'
@@ -220,7 +208,6 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/methodology'
     | '/privacy'
-    | '/review'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -229,7 +216,7 @@ export interface FileRouteTypes {
     | '/cover/'
     | '/guides/'
     | '/api/public/health'
-    | '/api/public/jobs/source-check'
+    | '/api/public/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -240,7 +227,6 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
-  ReviewRoute: typeof ReviewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourcesRoute: typeof SourcesRoute
   TermsRoute: typeof TermsRoute
@@ -249,7 +235,7 @@ export interface RootRouteChildren {
   CoverIndexRoute: typeof CoverIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
-  ApiPublicJobsSourceCheckRoute: typeof ApiPublicJobsSourceCheckRoute
+  ApiPublicReportRoute: typeof ApiPublicReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -301,13 +287,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/review': {
-      id: '/review'
-      path: '/review'
-      fullPath: '/review'
-      preLoaderRoute: typeof ReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -366,11 +345,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/jobs/source-check': {
-      id: '/api/public/jobs/source-check'
-      path: '/api/public/jobs/source-check'
-      fullPath: '/api/public/jobs/source-check'
-      preLoaderRoute: typeof ApiPublicJobsSourceCheckRouteImport
+    '/api/public/report': {
+      id: '/api/public/report'
+      path: '/api/public/report'
+      fullPath: '/api/public/report'
+      preLoaderRoute: typeof ApiPublicReportRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -384,7 +363,6 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
-  ReviewRoute: ReviewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourcesRoute: SourcesRoute,
   TermsRoute: TermsRoute,
@@ -393,7 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoverIndexRoute: CoverIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
-  ApiPublicJobsSourceCheckRoute: ApiPublicJobsSourceCheckRoute,
+  ApiPublicReportRoute: ApiPublicReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

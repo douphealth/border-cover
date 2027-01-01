@@ -2,9 +2,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { evidenceSchema, validatePolicyReferences } from "../src/lib/evidence-schema";
 import { observationState } from "../src/lib/provenance";
 
-// Local reviewed-release preparation only. It never publishes or mutates Cloud.
+// Local reviewed-release preparation only. It never publishes anything.
 const input = process.argv[2];
-if (!input) throw new Error("Provide the authorized approved-research export path.");
+if (!input) throw new Error("Provide the path of the approved research file.");
 const research = evidenceSchema.parse(JSON.parse(await readFile(input, "utf8")));
 const policies = JSON.parse(await readFile("src/data/policies.json", "utf8"));
 if (!validatePolicyReferences(research, policies)) throw new Error("Claims do not match the policy dataset or source references.");

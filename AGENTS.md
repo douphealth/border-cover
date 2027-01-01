@@ -35,11 +35,10 @@ use the editor.
 - Use one versioned pure result contract for benefit states, date safeguards and exports; parallel engines would make surfaces disagree.
 - Keep supporting quotations and provenance in structured evidence records, with automated observations separate from human approval; imported dates do not establish accountable review.
 - Serialize only validated scenario inputs into share-link fragments; fragments avoid sending trip details in ordinary host request URLs.
-- Persistent corrections and review actions use Cloud with server-validated reviewer roles; draft evidence never silently changes published rules.
+- There is no database and no sign-in. Visitor reports go through `src/lib/inbox.server.ts` to a private inbox (Cloudflare Worker "site-inbox"); a report never changes published rules.
 - Keep previews noindex and require approved claim provenance plus a real production origin for sitemap generation; directory size is not an indexing eligibility signal.
 - Keep the template-supported TanStack server-function API and patch vulnerable transitive dependencies through verified compatible overrides; a latest-version bump can remove the supported input-validation method.
 - Bind research provenance and release identifiers inside the pure result contract; release links must fail explicitly rather than silently use different rules.
-- Require independent reviewer approval in both server actions and database triggers; client-disabled approval controls are not authorization.
-- Source observations create deduplicated private review tasks through a database trigger; automated monitoring never publishes rules.
-- Reviewed releases are prepared offline from authorized approval exports and archived with content hashes; runtime surfaces consume the adopted bundled dataset, not drafts.
+- Evidence counts as approved only when a second person, not its author, has approved it. Never mark software readings as approved.
+- Research releases are prepared offline and archived with content hashes; runtime surfaces consume the adopted bundled dataset, not drafts.
 - Keep homepage photography and motion in the index presentation with scoped semantic CSS tokens; visual changes must not alter the shared research engine or scenario behavior.

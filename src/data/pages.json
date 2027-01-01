@@ -37,7 +37,7 @@
       },
       {
         "t": "p",
-        "x": "Automated source retrieval can detect a changed, blocked or unavailable page. It does not certify legal accuracy, reset human review dates or change published insurance rules. The editorial register shows approved revisions separately; updates to rules require a reviewed dataset change and regression tests."
+        "x": "Reading a source by software can show that a page was changed, blocked or unavailable. It does not certify legal accuracy, reset human review dates or change published insurance rules, and no automatic check runs between two updates. The register shows approvals by a person separately; updates to rules require a reviewed dataset change and regression tests."
       },
       {
         "t": "h2",
@@ -45,7 +45,7 @@
       },
       {
         "t": "p",
-        "x": "The application owner, named lead reviewer and review response times have not been supplied. These remain public-launch requirements. Consequential evidence approval requires a different authorized reviewer from the draft author. Issue reports and unlisted-insurer requests are stored privately for authorized reviewers; receiving a report does not establish that a reviewer has acted on it."
+        "x": "The application owner, named lead reviewer and review response times have not been supplied. These remain public-launch requirements. Evidence counts as approved only when a second person, not its author, has approved it. Issue reports and unlisted-insurer requests go to a private inbox that only the people who run this site can read; receiving a report does not establish that anyone has acted on it."
       },
       {
         "t": "h2",
@@ -67,7 +67,7 @@
   },
   "privacy": {
     "title": "Private by default. No account needed.",
-    "description": "How trip selections, fragment-based sharing, correction reports and reviewer accounts are handled.",
+    "description": "How trip selections, fragment-based sharing and correction reports are handled.",
     "blocks": [
       {
         "t": "p",
@@ -87,15 +87,15 @@
       },
       {
         "t": "p",
-        "x": "Sending an issue report stores its text, rule reference, rule version and timestamp in Lovable Cloud. Reports are available only to authorized reviewers. Do not include personal or sensitive information. Editorial response times and a named contact have not yet been established."
+        "x": "Sending an issue report stores its text, the page, the insurer, plan and country it is about, the research release and the time. It goes to a private inbox at our hosting provider Cloudflare that only the people who run this site can read, and it is deleted after 24 months at the latest. No name, e-mail address or account is asked for. Do not include personal or sensitive information. Editorial response times and a named contact have not yet been established."
       },
       {
         "t": "h2",
-        "x": "Reviewer accounts"
+        "x": "Protection against abuse"
       },
       {
         "t": "p",
-        "x": "Reviewer sign-in is powered by Lovable Cloud. Creating an account does not grant review permissions. Email/password and supported social providers process sign-in details under their own terms. Review revisions record a supplied public reviewer name, evidence and dates; private account identifiers are not exposed in the public evidence register."
+        "x": "The inbox accepts a limited number of reports per visitor and day. To count them it keeps a coded value made from your internet address (a salted hash) until the day ends, and then deletes it. The address itself is not stored with reports."
       },
       {
         "t": "h2",
@@ -103,15 +103,15 @@
       },
       {
         "t": "p",
-        "x": "Hosting and error-monitoring services may process ordinary connection and diagnostic information. The app does not intentionally send trip inputs to analytics. External source links open publisher websites with their own privacy practices. Automated source checks use fixed public publisher URLs, not your personal trip details."
+        "x": "Hosting and error-monitoring services may process ordinary connection and diagnostic information. The app does not intentionally send trip inputs to analytics. External source links open publisher websites with their own privacy practices."
       },
       {
         "t": "h2",
-        "x": "Contact and retention"
+        "x": "Contact"
       },
       {
         "t": "p",
-        "x": "A named privacy contact and documented report/account retention period are still required before public launch. No invented contact address or deletion-response promise is provided."
+        "x": "A named privacy contact is still required before public launch. No invented contact address or deletion-response promise is provided."
       }
     ]
   },
